@@ -10,6 +10,25 @@
       content="fmv, fcp, ffind, and frm: parallel Linux replacements for mv, cp, find, and rm with JSON events, atomic overwrites, and safety checks."
     />
     <title>f-toolbox — Linux filesystem tools</title>
+    <link rel="canonical" href="https://f-toolbox.github.io/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://f-toolbox.github.io/" />
+    <meta property="og:title" content="f-toolbox — Linux filesystem tools" />
+    <meta
+      property="og:description"
+      content="fmv, fcp, ffind, and frm: parallel Linux replacements for mv, cp, find, and rm with JSON events, atomic overwrites, and safety checks."
+    />
+    <meta property="og:image" content="https://f-toolbox.github.io/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="f-toolbox: Move. Copy. Find. Remove." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="f-toolbox — Linux filesystem tools" />
+    <meta
+      name="twitter:description"
+      content="fmv, fcp, ffind, and frm: parallel Linux replacements for mv, cp, find, and rm with JSON events, atomic overwrites, and safety checks."
+    />
+    <meta name="twitter:image" content="https://f-toolbox.github.io/og.png" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -48,7 +67,8 @@
 
           <div class="command-bar">
             <code><span class="prompt">$</span> cargo binstall fmv-rs</code>
-            <button class="copy-button" type="button" data-copy="cargo binstall fmv-rs">Copy</button>
+            <button class="copy-button" type="button" data-copy="cargo binstall fmv-rs" aria-label="Copy cargo binstall fmv-rs command">Copy</button>
+            <span class="sr-only" role="status" id="copy-status"></span>
           </div>
 
           <p class="hero-links" aria-label="Install links">
@@ -118,7 +138,7 @@
               <span class="terminal-host">x86_64-linux</span>
             </div>
 
-            <div class="terminal-panel" role="tabpanel" id="panel-fmv" aria-labelledby="tab-fmv">
+            <div class="terminal-panel" role="tabpanel" id="panel-fmv" tabindex="0" aria-labelledby="tab-fmv">
               <p class="terminal-command"><span class="prompt">$</span> fmv --json -j8 archive/raw backup/</p>
               <div class="terminal-output">
                 <span class="line">{"destination":"backup/raw","event":"moved","mode":"rename","source":"archive/raw"}</span>
@@ -126,7 +146,7 @@
               </div>
             </div>
 
-            <div class="terminal-panel" role="tabpanel" id="panel-fcp" aria-labelledby="tab-fcp" hidden>
+            <div class="terminal-panel" role="tabpanel" id="panel-fcp" tabindex="0" aria-labelledby="tab-fcp" hidden>
               <p class="terminal-command"><span class="prompt">$</span> fcp --json -r -j8 archive/raw/ backup/</p>
               <div class="terminal-output">
                 <span class="line">{"destination":"backup/raw","event":"copied","source":"archive/raw/"}</span>
@@ -134,14 +154,14 @@
               </div>
             </div>
 
-            <div class="terminal-panel" role="tabpanel" id="panel-ffind" aria-labelledby="tab-ffind" hidden>
+            <div class="terminal-panel" role="tabpanel" id="panel-ffind" tabindex="0" aria-labelledby="tab-ffind" hidden>
               <p class="terminal-command"><span class="prompt">$</span> ffind -p "src/main" . --json</p>
               <div class="terminal-output">
                 <span class="line">{"path":"./src/main.rs","type":"file","size":14242,"mtime":1797714784,"mode":33188,"is_exec":false,"uid":1000}</span>
               </div>
             </div>
 
-            <div class="terminal-panel" role="tabpanel" id="panel-frm" aria-labelledby="tab-frm" hidden>
+            <div class="terminal-panel" role="tabpanel" id="panel-frm" tabindex="0" aria-labelledby="tab-frm" hidden>
               <p class="terminal-command"><span class="prompt">$</span> frm --json -r --dry-run --older-than 30d /var/tmp/cache</p>
               <div class="terminal-output">
                 <span class="line">{"event":"would_remove","path":"/var/tmp/cache"}</span>

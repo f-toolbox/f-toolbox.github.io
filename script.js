@@ -45,14 +45,18 @@ async function writeClipboard(text) {
   return copied;
 }
 
+const copyStatus = document.getElementById('copy-status');
+
 document.querySelectorAll('[data-copy]').forEach((button) => {
   let timer;
   button.addEventListener('click', async () => {
     const copied = await writeClipboard(button.dataset.copy);
     button.textContent = copied ? 'Copied' : 'Copy failed';
+    if (copyStatus) copyStatus.textContent = copied ? `Copied ${button.dataset.copy}` : 'Copy failed';
     window.clearTimeout(timer);
     timer = window.setTimeout(() => {
       button.textContent = 'Copy';
+      if (copyStatus) copyStatus.textContent = '';
     }, 1600);
   });
 });
