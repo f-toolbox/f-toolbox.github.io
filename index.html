@@ -72,6 +72,8 @@
           </div>
 
           <p class="hero-links" aria-label="Install links">
+            <span>Requires <a href="https://github.com/cargo-bins/cargo-binstall" rel="noreferrer">cargo-binstall</a></span>
+            <span aria-hidden="true">·</span>
             <a href="https://crates.io/crates/fmv-rs" rel="noreferrer">crates.io</a>
             <span aria-hidden="true">·</span>
             <a href="https://aur.archlinux.org/packages/fmv-rs" rel="noreferrer">AUR</a>
@@ -335,7 +337,9 @@
           </div>
 
           <p class="install-note">
-            Source builds need Rust 1.88 or newer. Releases include per-file
+            Source builds need Rust 1.88 or newer. Prebuilt installs use
+            cargo-binstall, which can be installed with
+            <code>cargo install cargo-binstall</code>. Releases include per-file
             <code>.sha256</code> files and a combined <code>SHA256SUMS</code> manifest;
             ffind also has a prebuilt AUR package, <code>ffind-rs-bin</code>.
           </p>
