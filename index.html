@@ -3,17 +3,22 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="dark" />
-    <meta name="description" content="f-toolbox: fast, scriptable Linux filesystem tools. fmv, fcp, ffind, and frm." />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#f3f0e7" />
+    <meta
+      name="description"
+      content="fmv, fcp, ffind, and frm: parallel Linux replacements for mv, cp, find, and rm with JSON events, atomic overwrites, and safety checks."
+    />
     <title>f-toolbox — Linux filesystem tools</title>
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -32,283 +37,418 @@
     <main id="main">
       <section class="hero shell" aria-labelledby="hero-title">
         <div class="hero-copy">
-          <p class="kicker">Linux filesystem tools</p>
-          <h1 id="hero-title">Faster file operations for Linux trees</h1>
+          <p class="eyebrow"><span class="tilde">~</span>/f-toolbox</p>
+          <h1 id="hero-title">Move. Copy.<br />Find. Remove.</h1>
           <p class="lede">
-            Four small CLIs with the shape of the coreutils commands you already
-            run. Parallel work, atomic overwrites, JSON events, and safety checks
-            that do not get in the way of scripts.
+            Four Linux commands shaped like <code>mv</code>, <code>cp</code>,
+            <code>find</code>, and <code>rm</code>. Parallel workers, atomic
+            overwrites, JSON events, and safety checks that stay out of the way of
+            scripts.
           </p>
-          <div class="actions">
-            <a class="button button-primary" href="#install">Install</a>
-            <a class="button button-quiet" href="https://github.com/f-toolbox/.github/blob/main/CONTRACT.md" rel="noreferrer">Read the contract</a>
+
+          <div class="command-bar">
+            <code><span class="prompt">$</span> cargo binstall fmv-rs</code>
+            <button class="copy-button" type="button" data-copy="cargo binstall fmv-rs">Copy</button>
           </div>
+
+          <p class="hero-links" aria-label="Install links">
+            <a href="https://crates.io/crates/fmv-rs" rel="noreferrer">crates.io</a>
+            <span aria-hidden="true">·</span>
+            <a href="https://aur.archlinux.org/packages/fmv-rs" rel="noreferrer">AUR</a>
+            <span aria-hidden="true">·</span>
+            <a href="https://github.com/f-toolbox/fmv/releases/latest" rel="noreferrer">GitHub Releases</a>
+          </p>
+
           <ul class="proof-list" aria-label="Project properties">
             <li>GNU differential suites</li>
-            <li>ext4, tmpfs, btrfs checks</li>
-            <li>ASan and LSan in CI</li>
+            <li>ext4 / tmpfs / btrfs</li>
+            <li>ASan + LSan in CI</li>
             <li>MIT</li>
           </ul>
         </div>
 
-        <div class="terminal" role="region" aria-label="Example terminal session">
-          <div class="terminal-bar">
-            <span class="terminal-title">bash</span>
-            <span class="terminal-meta">Linux x86_64</span>
+        <div class="hero-visual">
+          <div class="terminal" aria-label="Real JSON event output from the four tools">
+            <div class="terminal-top">
+              <div class="tool-tabs" role="tablist" aria-label="Choose a tool">
+                <button
+                  class="tool-tab"
+                  type="button"
+                  role="tab"
+                  id="tab-fmv"
+                  aria-controls="panel-fmv"
+                  aria-selected="true"
+                >
+                  fmv
+                </button>
+                <button
+                  class="tool-tab"
+                  type="button"
+                  role="tab"
+                  id="tab-fcp"
+                  aria-controls="panel-fcp"
+                  aria-selected="false"
+                  tabindex="-1"
+                >
+                  fcp
+                </button>
+                <button
+                  class="tool-tab"
+                  type="button"
+                  role="tab"
+                  id="tab-ffind"
+                  aria-controls="panel-ffind"
+                  aria-selected="false"
+                  tabindex="-1"
+                >
+                  ffind
+                </button>
+                <button
+                  class="tool-tab"
+                  type="button"
+                  role="tab"
+                  id="tab-frm"
+                  aria-controls="panel-frm"
+                  aria-selected="false"
+                  tabindex="-1"
+                >
+                  frm
+                </button>
+              </div>
+              <span class="terminal-host">x86_64-linux</span>
+            </div>
+
+            <div class="terminal-panel" role="tabpanel" id="panel-fmv" aria-labelledby="tab-fmv">
+              <p class="terminal-command"><span class="prompt">$</span> fmv --json -j8 archive/raw backup/</p>
+              <div class="terminal-output">
+                <span class="line">{"destination":"backup/raw","event":"moved","mode":"rename","source":"archive/raw"}</span>
+                <span class="line summary">{"declined":0,"dry_run":false,"event":"summary","failed":0,"moved":1,"skipped":0}</span>
+              </div>
+            </div>
+
+            <div class="terminal-panel" role="tabpanel" id="panel-fcp" aria-labelledby="tab-fcp" hidden>
+              <p class="terminal-command"><span class="prompt">$</span> fcp --json -r -j8 archive/raw/ backup/</p>
+              <div class="terminal-output">
+                <span class="line">{"destination":"backup/raw","event":"copied","source":"archive/raw/"}</span>
+                <span class="line summary">{"copied":1,"declined":0,"dry_run":false,"event":"summary","failed":0,"skipped":0}</span>
+              </div>
+            </div>
+
+            <div class="terminal-panel" role="tabpanel" id="panel-ffind" aria-labelledby="tab-ffind" hidden>
+              <p class="terminal-command"><span class="prompt">$</span> ffind -p "src/main" . --json</p>
+              <div class="terminal-output">
+                <span class="line">{"path":"./src/main.rs","type":"file","size":14242,"mtime":1797714784,"mode":33188,"is_exec":false,"uid":1000}</span>
+              </div>
+            </div>
+
+            <div class="terminal-panel" role="tabpanel" id="panel-frm" aria-labelledby="tab-frm" hidden>
+              <p class="terminal-command"><span class="prompt">$</span> frm --json -r --dry-run --older-than 30d /var/tmp/cache</p>
+              <div class="terminal-output">
+                <span class="line">{"event":"would_remove","path":"/var/tmp/cache"}</span>
+                <span class="line summary">{"declined":0,"dry_run":true,"event":"summary","failed":0,"removed":1,"skipped":0}</span>
+              </div>
+            </div>
           </div>
-          <pre class="terminal-body"><span class="prompt">$</span> <span class="cmd">fmv --json -j8 archive/raw archive/thumbs /backup/</span>
-<span class="out">{"destination":"/backup/raw","event":"moved","mode":"copy","source":"archive/raw"}</span>
-<span class="out">{"destination":"/backup/thumbs","event":"moved","mode":"copy","source":"archive/thumbs"}</span>
-<span class="summary">{"declined":0,"dry_run":false,"event":"summary","failed":0,"moved":2,"skipped":0}</span>
 
-<span class="prompt">$</span> <span class="cmd">ffind -p "src/main" . --json</span>
-<span class="out">{"path":"./src/main.rs","type":"file","size":14242,"mtime":1797714784,"mode":33188,"is_exec":false,"uid":1000}</span>
-
-<span class="prompt">$</span> <span class="cmd">frm --json -r --dry-run --older-than 30d /var/tmp/cache</span>
-<span class="out">{"event":"would_remove","path":"/var/tmp/cache"}</span>
-<span class="summary">{"declined":0,"dry_run":true,"event":"summary","failed":0,"removed":1,"skipped":0}</span>
-<span class="prompt">$</span><span class="cursor" aria-hidden="true"></span></pre>
+          <p class="paper-tag" aria-hidden="true">ext4 / tmpfs / btrfs <span>tested in CI</span></p>
         </div>
       </section>
 
-      <section id="tools" class="section shell" aria-labelledby="tools-title">
-        <div class="section-head">
-          <h2 id="tools-title">Four commands, one contract</h2>
-          <p>
-            Each tool is a separate repository with its own man page, shell
-            completions, tests, and release checksums. Shared behavior is written
-            down once in the contract.
+      <section id="tools" class="section" aria-labelledby="tools-title">
+        <div class="shell">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow"><span class="tilde">~</span>/tools</p>
+              <h2 id="tools-title">Four commands, one contract</h2>
+            </div>
+            <p class="section-intro">
+              Each tool is a separate repository with its own man page, shell
+              completions, tests, and release checksums. Shared behavior is written
+              down once in the contract.
+            </p>
+          </div>
+
+          <div class="tool-list">
+            <article class="tool-row">
+              <div class="tool-id">
+                <h3><a href="https://github.com/f-toolbox/fmv" rel="noreferrer">fmv</a></h3>
+                <p class="tool-role">mv replacement</p>
+              </div>
+              <div class="tool-body">
+                <p>
+                  Cross-filesystem tree moves with a worker pool, atomic overwrites,
+                  backups, and hard-link, ACL, and xattr preservation.
+                </p>
+                <code class="tool-cmd"><span class="prompt">$</span> fmv --json -j8 archive/raw backup/</code>
+              </div>
+              <div class="tool-links">
+                <a href="https://crates.io/crates/fmv-rs" rel="noreferrer">crates.io</a>
+                <a href="https://github.com/f-toolbox/fmv/blob/main/docs/fmv.1" rel="noreferrer">man</a>
+                <a href="https://aur.archlinux.org/packages/fmv-rs" rel="noreferrer">AUR</a>
+              </div>
+            </article>
+
+            <article class="tool-row">
+              <div class="tool-id">
+                <h3><a href="https://github.com/f-toolbox/fcp" rel="noreferrer">fcp</a></h3>
+                <p class="tool-role">cp replacement</p>
+              </div>
+              <div class="tool-body">
+                <p>
+                  Recursive parallel copies, chunked large files, FICLONE reflinks on
+                  btrfs and XFS, atomic overwrites, and metadata preservation.
+                </p>
+                <code class="tool-cmd"><span class="prompt">$</span> fcp --json -r -j8 archive/raw/ backup/</code>
+              </div>
+              <div class="tool-links">
+                <a href="https://crates.io/crates/fcp-rs" rel="noreferrer">crates.io</a>
+                <a href="https://github.com/f-toolbox/fcp/blob/main/docs/fcp.1" rel="noreferrer">man</a>
+                <a href="https://aur.archlinux.org/packages/fcp-rs" rel="noreferrer">AUR</a>
+              </div>
+            </article>
+
+            <article class="tool-row">
+              <div class="tool-id">
+                <h3><a href="https://github.com/f-toolbox/ffind" rel="noreferrer">ffind</a></h3>
+                <p class="tool-role">find replacement</p>
+              </div>
+              <div class="tool-body">
+                <p>
+                  Work-stealing directory traversal, direct getdents64 and statx
+                  calls, .gitignore support, fuzzy matching, content filters, and JSON
+                  streaming.
+                </p>
+                <code class="tool-cmd"><span class="prompt">$</span> ffind -p "src/main" . --json</code>
+              </div>
+              <div class="tool-links">
+                <a href="https://crates.io/crates/ffind-rs" rel="noreferrer">crates.io</a>
+                <a href="https://github.com/f-toolbox/ffind/blob/main/docs/ffind.1" rel="noreferrer">man</a>
+                <a href="https://aur.archlinux.org/packages/ffind-rs" rel="noreferrer">AUR</a>
+              </div>
+            </article>
+
+            <article class="tool-row">
+              <div class="tool-id">
+                <h3><a href="https://github.com/f-toolbox/frm" rel="noreferrer">frm</a></h3>
+                <p class="tool-role">rm replacement</p>
+              </div>
+              <div class="tool-body">
+                <p>
+                  Parallel removal that never follows symlinks, refuses /, $HOME, cwd,
+                  and mount points by default, and supports age, size, type, and empty
+                  filters.
+                </p>
+                <code class="tool-cmd"><span class="prompt">$</span> frm --json -r --dry-run --older-than 30d /var/tmp/cache</code>
+              </div>
+              <div class="tool-links">
+                <a href="https://crates.io/crates/frm-rs" rel="noreferrer">crates.io</a>
+                <a href="https://github.com/f-toolbox/frm/blob/main/docs/frm.1" rel="noreferrer">man</a>
+                <a href="https://aur.archlinux.org/packages/frm-rs" rel="noreferrer">AUR</a>
+              </div>
+            </article>
+          </div>
+
+          <div class="library-row">
+            <div>
+              <a href="https://github.com/f-toolbox/ftool-common" rel="noreferrer">ftool-common</a>
+              <span>shared size, age, and date filter parsing for ffind and frm</span>
+            </div>
+            <div>
+              <a href="https://crates.io/crates/fmv-core" rel="noreferrer">fmv-core</a>
+              <span>copy, metadata, xattr, backup, and worker-pool engine for fmv and fcp</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="install" class="section" aria-labelledby="install-title">
+        <div class="shell">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow"><span class="tilde">~</span>/install</p>
+              <h2 id="install-title">Install</h2>
+            </div>
+            <p class="section-intro">
+              Every crate is on crates.io and the Arch AUR, and carries
+              cargo-binstall metadata for the prebuilt glibc and musl x86_64 Linux
+              archives.
+            </p>
+          </div>
+
+          <div class="install-table-wrap">
+            <table class="install-table">
+              <thead>
+                <tr>
+                  <th scope="col">Tool</th>
+                  <th scope="col">From source</th>
+                  <th scope="col">Prebuilt binary</th>
+                  <th scope="col">Arch Linux</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">fmv</th>
+                  <td data-label="From source"><code>cargo install fmv-rs</code></td>
+                  <td data-label="Prebuilt binary"><code>cargo binstall fmv-rs</code></td>
+                  <td data-label="Arch Linux"><code>paru -S fmv-rs</code></td>
+                </tr>
+                <tr>
+                  <th scope="row">fcp</th>
+                  <td data-label="From source"><code>cargo install fcp-rs</code></td>
+                  <td data-label="Prebuilt binary"><code>cargo binstall fcp-rs</code></td>
+                  <td data-label="Arch Linux"><code>paru -S fcp-rs</code></td>
+                </tr>
+                <tr>
+                  <th scope="row">ffind</th>
+                  <td data-label="From source"><code>cargo install ffind-rs</code></td>
+                  <td data-label="Prebuilt binary"><code>cargo binstall ffind-rs</code></td>
+                  <td data-label="Arch Linux"><code>paru -S ffind-rs</code></td>
+                </tr>
+                <tr>
+                  <th scope="row">frm</th>
+                  <td data-label="From source"><code>cargo install frm-rs</code></td>
+                  <td data-label="Prebuilt binary"><code>cargo binstall frm-rs</code></td>
+                  <td data-label="Arch Linux"><code>paru -S frm-rs</code></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p class="install-note">
+            Source builds need Rust 1.88 or newer. Releases include per-file
+            <code>.sha256</code> files and a combined <code>SHA256SUMS</code> manifest;
+            ffind also has a prebuilt AUR package, <code>ffind-rs-bin</code>.
           </p>
-        </div>
 
-        <div class="tool-list" role="table" aria-label="Tools">
-          <div class="tool-row tool-row-head" role="row">
-            <div role="columnheader">Tool</div>
-            <div role="columnheader">What it does</div>
-            <div role="columnheader">Links</div>
-          </div>
-          <div class="tool-row" role="row">
-            <div class="tool-name" role="cell">
-              <a href="https://github.com/f-toolbox/fmv" rel="noreferrer">fmv</a>
-              <span class="tool-role">mv replacement</span>
-            </div>
-            <div class="tool-desc" role="cell">
-              Cross-filesystem tree moves with a worker pool, atomic overwrites,
-              backups, and hard-link, ACL, and xattr preservation.
-            </div>
-            <div class="tool-links" role="cell">
-              <a href="https://crates.io/crates/fmv-rs" rel="noreferrer">crates.io</a>
-              <a href="https://github.com/f-toolbox/fmv/blob/main/docs/fmv.1" rel="noreferrer">man</a>
-              <a href="https://aur.archlinux.org/packages/fmv-rs" rel="noreferrer">AUR</a>
-            </div>
-          </div>
-          <div class="tool-row" role="row">
-            <div class="tool-name" role="cell">
-              <a href="https://github.com/f-toolbox/fcp" rel="noreferrer">fcp</a>
-              <span class="tool-role">cp replacement</span>
-            </div>
-            <div class="tool-desc" role="cell">
-              Recursive parallel copies, chunked large files, FICLONE reflinks on
-              btrfs and XFS, atomic overwrites, and metadata preservation.
-            </div>
-            <div class="tool-links" role="cell">
-              <a href="https://crates.io/crates/fcp-rs" rel="noreferrer">crates.io</a>
-              <a href="https://github.com/f-toolbox/fcp/blob/main/docs/fcp.1" rel="noreferrer">man</a>
-              <a href="https://aur.archlinux.org/packages/fcp-rs" rel="noreferrer">AUR</a>
-            </div>
-          </div>
-          <div class="tool-row" role="row">
-            <div class="tool-name" role="cell">
-              <a href="https://github.com/f-toolbox/ffind" rel="noreferrer">ffind</a>
-              <span class="tool-role">find replacement</span>
-            </div>
-            <div class="tool-desc" role="cell">
-              Work-stealing directory traversal, direct getdents64 and statx calls,
-              .gitignore support, fuzzy matching, content filters, and JSON streaming.
-            </div>
-            <div class="tool-links" role="cell">
-              <a href="https://crates.io/crates/ffind-rs" rel="noreferrer">crates.io</a>
-              <a href="https://github.com/f-toolbox/ffind/blob/main/docs/ffind.1" rel="noreferrer">man</a>
-              <a href="https://aur.archlinux.org/packages/ffind-rs" rel="noreferrer">AUR</a>
-            </div>
-          </div>
-          <div class="tool-row" role="row">
-            <div class="tool-name" role="cell">
-              <a href="https://github.com/f-toolbox/frm" rel="noreferrer">frm</a>
-              <span class="tool-role">rm replacement</span>
-            </div>
-            <div class="tool-desc" role="cell">
-              Parallel removal that never follows symlinks, refuses /, $HOME, cwd,
-              and mount points by default, and supports age, size, type, and empty filters.
-            </div>
-            <div class="tool-links" role="cell">
-              <a href="https://crates.io/crates/frm-rs" rel="noreferrer">crates.io</a>
-              <a href="https://github.com/f-toolbox/frm/blob/main/docs/frm.1" rel="noreferrer">man</a>
-              <a href="https://aur.archlinux.org/packages/frm-rs" rel="noreferrer">AUR</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="library-row">
-          <div>
-            <a href="https://github.com/f-toolbox/ftool-common" rel="noreferrer">ftool-common</a>
-            <span>shared size, age, and date filter parsing for ffind and frm</span>
-          </div>
-          <div>
-            <a href="https://crates.io/crates/fmv-core" rel="noreferrer">fmv-core</a>
-            <span>copy, metadata, xattr, backup, and worker-pool engine for fmv and fcp</span>
+          <div class="release-links">
+            <span>Prebuilt releases</span>
+            <a href="https://github.com/f-toolbox/fmv/releases/latest" rel="noreferrer">fmv</a>
+            <a href="https://github.com/f-toolbox/fcp/releases/latest" rel="noreferrer">fcp</a>
+            <a href="https://github.com/f-toolbox/ffind/releases/latest" rel="noreferrer">ffind</a>
+            <a href="https://github.com/f-toolbox/frm/releases/latest" rel="noreferrer">frm</a>
           </div>
         </div>
       </section>
 
-      <section id="install" class="section shell" aria-labelledby="install-title">
-        <div class="section-head">
-          <h2 id="install-title">Install</h2>
-          <p>
-            Every tool is on crates.io and the Arch AUR, and each crate carries
-            cargo-binstall metadata for the prebuilt glibc and musl x86_64 Linux
-            archives. Releases include per-file <code>.sha256</code> files and a
-            combined <code>SHA256SUMS</code> manifest.
+      <section id="benchmarks" class="section" aria-labelledby="benchmarks-title">
+        <div class="shell">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow"><span class="tilde">~</span>/benchmarks</p>
+              <h2 id="benchmarks-title">Measured, not claimed</h2>
+            </div>
+            <p class="section-intro">
+              Warm cache, 5 runs, 12-core Linux 7.3.6, source on tmpfs, destination on
+              btrfs/NVMe. Absolute numbers depend on the filesystem and page cache.
+              Each repository carries its benchmark script and baseline file.
+            </p>
+          </div>
+
+          <div class="bench-table-wrap">
+            <table class="bench-table">
+              <thead>
+                <tr>
+                  <th scope="col">Scenario</th>
+                  <th scope="col">Baseline</th>
+                  <th scope="col">Tool</th>
+                  <th scope="col" class="num">Speedup</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="group-row">
+                  <th colspan="4" scope="rowgroup"><strong>fmv</strong> <span>vs GNU mv 9.12</span></th>
+                </tr>
+                <tr>
+                  <td>cross-fs tree, 100 dirs × 20 files</td>
+                  <td class="metric"><span class="bar bar-baseline" style="--w: 96"></span><span class="value">48.3 ms</span></td>
+                  <td class="metric"><span class="bar bar-tool" style="--w: 53"></span><span class="value">26.4 ms</span></td>
+                  <td class="num">1.83×</td>
+                </tr>
+                <tr>
+                  <td>cross-fs, 1000 × 4 KiB</td>
+                  <td class="metric"><span class="bar bar-baseline" style="--w: 96"></span><span class="value">29.0 ms</span></td>
+                  <td class="metric"><span class="bar bar-tool" style="--w: 64"></span><span class="value">19.5 ms</span></td>
+                  <td class="num">1.49×</td>
+                </tr>
+                <tr>
+                  <td>cross-fs, one 256 MiB file</td>
+                  <td class="metric"><span class="bar bar-baseline" style="--w: 96"></span><span class="value">91.1 ms</span></td>
+                  <td class="metric"><span class="bar bar-tool" style="--w: 87"></span><span class="value">83.0 ms</span></td>
+                  <td class="num">1.10×</td>
+                </tr>
+                <tr>
+                  <td>same-fs rename, 5000 files</td>
+                  <td class="metric"><span class="bar bar-baseline" style="--w: 96"></span><span class="value">106.6 ms</span></td>
+                  <td class="metric"><span class="bar bar-tool" style="--w: 90"></span><span class="value">99.7 ms</span></td>
+                  <td class="num">1.07×</td>
+                </tr>
+
+                <tr class="group-row">
+                  <th colspan="4" scope="rowgroup"><strong>fcp</strong> <span>vs GNU cp 9.12</span></th>
+                </tr>
+                <tr>
+                  <td>cross-fs tree, 100 dirs × 20 files, -a</td>
+                  <td class="metric"><span class="bar bar-baseline" style="--w: 96"></span><span class="value">39.0 ms</span></td>
+                  <td class="metric"><span class="bar bar-tool" style="--w: 63"></span><span class="value">25.9 ms</span></td>
+                  <td class="num">1.51×</td>
+                </tr>
+                <tr>
+                  <td>cross-fs, 1000 × 4 KiB</td>
+                  <td class="metric"><span class="bar bar-baseline" style="--w: 96"></span><span class="value">20.8 ms</span></td>
+                  <td class="metric"><span class="bar bar-tool" style="--w: 81"></span><span class="value">17.5 ms</span></td>
+                  <td class="num">1.19×</td>
+                </tr>
+                <tr>
+                  <td>cross-fs, one 256 MiB file</td>
+                  <td class="metric"><span class="bar bar-baseline" style="--w: 96"></span><span class="value">52.7 ms</span></td>
+                  <td class="metric"><span class="bar bar-tool" style="--w: 84"></span><span class="value">45.7 ms</span></td>
+                  <td class="num">1.15×</td>
+                </tr>
+                <tr>
+                  <td>same-fs tree, 100 dirs × 20 files, -a</td>
+                  <td class="metric"><span class="bar bar-baseline" style="--w: 96"></span><span class="value">14.0 ms</span></td>
+                  <td class="metric"><span class="bar bar-tool" style="--w: 74"></span><span class="value">10.8 ms</span></td>
+                  <td class="num">1.30×</td>
+                </tr>
+
+                <tr class="group-row">
+                  <th colspan="4" scope="rowgroup"><strong>frm</strong> <span>vs GNU rm 9.12</span></th>
+                </tr>
+                <tr>
+                  <td>recursive remove, 100 dirs × 25 files</td>
+                  <td class="metric"><span class="bar bar-baseline" style="--w: 96"></span><span class="value">9.0 ms</span></td>
+                  <td class="metric"><span class="bar bar-tool" style="--w: 90"></span><span class="value">8.5 ms</span></td>
+                  <td class="num">1.06×</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p class="bench-note">
+            frm's wall-time gain over rm is small. Its value is the safety model and
+            selective cleanup filters, not raw speed.
           </p>
-        </div>
 
-        <div class="install-grid">
-          <div class="install-block">
-            <h3>From source</h3>
-            <pre class="code-block"><span class="prompt">$</span> cargo install fmv-rs
-<span class="prompt">$</span> cargo install fcp-rs
-<span class="prompt">$</span> cargo install ffind-rs
-<span class="prompt">$</span> cargo install frm-rs</pre>
-            <p class="note">Rust 1.88 or newer, Linux. Install a single tool or all four.</p>
-          </div>
-          <div class="install-block">
-            <h3>Prebuilt binaries</h3>
-            <pre class="code-block"><span class="prompt">$</span> cargo binstall fmv-rs
-<span class="prompt">$</span> cargo binstall fcp-rs
-<span class="prompt">$</span> cargo binstall ffind-rs
-<span class="prompt">$</span> cargo binstall frm-rs</pre>
-            <p class="note">Downloads the matching glibc or musl release archive with no local compile step.</p>
-          </div>
-          <div class="install-block">
-            <h3>Arch Linux</h3>
-            <pre class="code-block"><span class="prompt">$</span> paru -S fmv-rs
-<span class="prompt">$</span> paru -S fcp-rs
-<span class="prompt">$</span> paru -S ffind-rs
-<span class="prompt">$</span> paru -S frm-rs</pre>
-            <p class="note">ffind also has a prebuilt package: <code>paru -S ffind-rs-bin</code>.</p>
-          </div>
-        </div>
-
-        <div class="release-links">
-          <span>Prebuilt releases</span>
-          <a href="https://github.com/f-toolbox/fmv/releases/latest" rel="noreferrer">fmv</a>
-          <a href="https://github.com/f-toolbox/fcp/releases/latest" rel="noreferrer">fcp</a>
-          <a href="https://github.com/f-toolbox/ffind/releases/latest" rel="noreferrer">ffind</a>
-          <a href="https://github.com/f-toolbox/frm/releases/latest" rel="noreferrer">frm</a>
-        </div>
-      </section>
-
-      <section id="benchmarks" class="section shell" aria-labelledby="benchmarks-title">
-        <div class="section-head">
-          <h2 id="benchmarks-title">Measured, not claimed</h2>
-          <p>
-            Warm cache, 5 runs, 12-core Linux 7.3.6, source on tmpfs, destination
-            on btrfs/NVMe. Absolute numbers depend on the filesystem and page cache.
-            Each repository carries its benchmark script and baseline file.
-          </p>
-        </div>
-
-        <div class="bench-table-wrap">
-          <table class="bench-table">
-            <thead>
-              <tr>
-                <th scope="col">Scenario</th>
-                <th scope="col">Baseline</th>
-                <th scope="col">Tool</th>
-                <th scope="col" class="num">Speedup</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr class="group-row"><th colspan="4" scope="rowgroup">fmv vs GNU mv 9.12</th></tr>
-              <tr>
-                <td>cross-fs tree, 100 dirs × 20 files</td>
-                <td class="metric"><span class="bar bar-base" style="--w: 100%"></span>48.3 ms</td>
-                <td class="metric"><span class="bar bar-tool" style="--w: 55%"></span>26.4 ms</td>
-                <td class="num">1.83×</td>
-              </tr>
-              <tr>
-                <td>cross-fs, 1000 × 4 KiB</td>
-                <td class="metric"><span class="bar bar-base" style="--w: 100%"></span>29.0 ms</td>
-                <td class="metric"><span class="bar bar-tool" style="--w: 67%"></span>19.5 ms</td>
-                <td class="num">1.49×</td>
-              </tr>
-              <tr>
-                <td>cross-fs, one 256 MiB file</td>
-                <td class="metric"><span class="bar bar-base" style="--w: 100%"></span>91.1 ms</td>
-                <td class="metric"><span class="bar bar-tool" style="--w: 91%"></span>83.0 ms</td>
-                <td class="num">1.10×</td>
-              </tr>
-              <tr>
-                <td>same-fs rename, 5000 files</td>
-                <td class="metric"><span class="bar bar-base" style="--w: 100%"></span>106.6 ms</td>
-                <td class="metric"><span class="bar bar-tool" style="--w: 94%"></span>99.7 ms</td>
-                <td class="num">1.07×</td>
-              </tr>
-
-              <tr class="group-row"><th colspan="4" scope="rowgroup">fcp vs GNU cp 9.12</th></tr>
-              <tr>
-                <td>cross-fs tree, 100 dirs × 20 files, -a</td>
-                <td class="metric"><span class="bar bar-base" style="--w: 100%"></span>39.0 ms</td>
-                <td class="metric"><span class="bar bar-tool" style="--w: 66%"></span>25.9 ms</td>
-                <td class="num">1.51×</td>
-              </tr>
-              <tr>
-                <td>cross-fs, 1000 × 4 KiB</td>
-                <td class="metric"><span class="bar bar-base" style="--w: 100%"></span>20.8 ms</td>
-                <td class="metric"><span class="bar bar-tool" style="--w: 84%"></span>17.5 ms</td>
-                <td class="num">1.19×</td>
-              </tr>
-              <tr>
-                <td>cross-fs, one 256 MiB file</td>
-                <td class="metric"><span class="bar bar-base" style="--w: 100%"></span>52.7 ms</td>
-                <td class="metric"><span class="bar bar-tool" style="--w: 87%"></span>45.7 ms</td>
-                <td class="num">1.15×</td>
-              </tr>
-              <tr>
-                <td>same-fs tree, 100 dirs × 20 files, -a</td>
-                <td class="metric"><span class="bar bar-base" style="--w: 100%"></span>14.0 ms</td>
-                <td class="metric"><span class="bar bar-tool" style="--w: 77%"></span>10.8 ms</td>
-                <td class="num">1.30×</td>
-              </tr>
-
-              <tr class="group-row"><th colspan="4" scope="rowgroup">frm vs GNU rm 9.12</th></tr>
-              <tr>
-                <td>recursive remove, 100 dirs × 25 files</td>
-                <td class="metric"><span class="bar bar-base" style="--w: 100%"></span>9.0 ms</td>
-                <td class="metric"><span class="bar bar-tool" style="--w: 94%"></span>8.5 ms</td>
-                <td class="num">1.06×</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="bench-note">
-          frm's wall-time gain over rm is small. Its value is the safety model and
-          selective cleanup filters, not raw speed.
-        </p>
-
-        <div class="ffind-bench">
-          <h3>ffind searches on system trees</h3>
-          <div class="ffind-row">
-            <span class="ffind-scenario">substring search, /usr/share (~300,000 files)</span>
-            <span><strong>16.4 ms</strong> ffind</span>
-            <span>51.3 ms fd</span>
-            <span>181.0 ms find</span>
-          </div>
-          <div class="ffind-row">
-            <span class="ffind-scenario">extension search, /usr/include (-e h)</span>
-            <span><strong>11.1 ms</strong> ffind</span>
-            <span>13.9 ms fd</span>
-            <span>28.0 ms find</span>
+          <div class="ffind-bench">
+            <h3>ffind searches on system trees</h3>
+            <div class="ffind-head" aria-hidden="true">
+              <span>Scenario</span>
+              <span>ffind</span>
+              <span>fd</span>
+              <span>find</span>
+            </div>
+            <div class="ffind-row">
+              <span class="ffind-scenario">substring search, /usr/share (~300,000 files)</span>
+              <span class="ffind-best">16.4 ms</span>
+              <span>51.3 ms</span>
+              <span>181.0 ms</span>
+            </div>
+            <div class="ffind-row">
+              <span class="ffind-scenario">extension search, /usr/include (-e h)</span>
+              <span class="ffind-best">11.1 ms</span>
+              <span>13.9 ms</span>
+              <span>28.0 ms</span>
+            </div>
           </div>
         </div>
       </section>
@@ -316,8 +456,11 @@
 
     <footer class="site-footer">
       <div class="shell footer-inner">
-        <span>f-toolbox</span>
-        <span>MIT · <a href="https://github.com/f-toolbox/.github" rel="noreferrer">organization repo</a> · <a href="https://github.com/f-toolbox/.github/blob/main/CONTRACT.md" rel="noreferrer">contract</a></span>
+        <span class="footer-mark">f-toolbox</span>
+        <span class="footer-meta">
+          MIT · <a href="https://github.com/f-toolbox/.github" rel="noreferrer">organization repo</a> ·
+          <a href="https://github.com/f-toolbox/.github/blob/main/CONTRACT.md" rel="noreferrer">contract</a>
+        </span>
       </div>
     </footer>
   </body>
