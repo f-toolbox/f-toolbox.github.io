@@ -165,19 +165,29 @@
         <div class="section-head">
           <h2 id="install-title">Install</h2>
           <p>
-            Every tool is on crates.io and the Arch AUR. Prebuilt x86_64 Linux
-            tarballs with sha256 checksums are attached to each GitHub release.
+            Every tool is on crates.io and the Arch AUR, and each crate carries
+            cargo-binstall metadata for the prebuilt glibc and musl x86_64 Linux
+            archives. Releases include per-file <code>.sha256</code> files and a
+            combined <code>SHA256SUMS</code> manifest.
           </p>
         </div>
 
         <div class="install-grid">
           <div class="install-block">
-            <h3>From crates.io</h3>
+            <h3>From source</h3>
             <pre class="code-block"><span class="prompt">$</span> cargo install fmv-rs
 <span class="prompt">$</span> cargo install fcp-rs
 <span class="prompt">$</span> cargo install ffind-rs
 <span class="prompt">$</span> cargo install frm-rs</pre>
             <p class="note">Rust 1.88 or newer, Linux. Install a single tool or all four.</p>
+          </div>
+          <div class="install-block">
+            <h3>Prebuilt binaries</h3>
+            <pre class="code-block"><span class="prompt">$</span> cargo binstall fmv-rs
+<span class="prompt">$</span> cargo binstall fcp-rs
+<span class="prompt">$</span> cargo binstall ffind-rs
+<span class="prompt">$</span> cargo binstall frm-rs</pre>
+            <p class="note">Downloads the matching glibc or musl release archive with no local compile step.</p>
           </div>
           <div class="install-block">
             <h3>Arch Linux</h3>
