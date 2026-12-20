@@ -3,8 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="light" />
-    <meta name="theme-color" content="#f3f0e7" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#d4d5d2" />
     <meta
       name="description"
       content="fmv, fcp, ffind, and frm: parallel Linux replacements for mv, cp, find, and rm with JSON events, atomic overwrites, and safety checks."
@@ -30,159 +30,297 @@
     />
     <meta name="twitter:image" content="https://f-toolbox.github.io/og.png" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <script>
+      (function () {
+        var theme = 'light';
+        try {
+          var stored = localStorage.getItem('f-toolbox-theme');
+          if (stored === 'dark' || stored === 'light') theme = stored;
+          else if (window.matchMedia('(prefers-color-scheme: dark)').matches) theme = 'dark';
+        } catch (e) {}
+        document.documentElement.dataset.theme = theme;
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', theme === 'dark' ? '#15171b' : '#d4d5d2');
+      })();
+    </script>
     <link rel="stylesheet" href="styles.css" />
     <script src="script.js" defer></script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://f-toolbox.github.io/#website",
+            "url": "https://f-toolbox.github.io/",
+            "name": "f-toolbox",
+            "description": "Parallel Linux replacements for mv, cp, find, and rm with JSON events, atomic overwrites, and safety checks."
+          },
+          {
+            "@type": "ItemList",
+            "name": "f-toolbox commands",
+            "itemListElement": [
+              {
+                "@type": "SoftwareSourceCode",
+                "position": 1,
+                "name": "fmv",
+                "description": "mv replacement: cross-filesystem tree moves with a worker pool, atomic overwrites, backups, and hard-link, ACL, and xattr preservation.",
+                "codeRepository": "https://github.com/f-toolbox/fmv",
+                "programmingLanguage": "Rust",
+                "runtimePlatform": "Linux",
+                "license": "https://opensource.org/license/mit"
+              },
+              {
+                "@type": "SoftwareSourceCode",
+                "position": 2,
+                "name": "fcp",
+                "description": "cp replacement: recursive parallel copies, chunked large files, FICLONE reflinks on btrfs and XFS, atomic overwrites, and metadata preservation.",
+                "codeRepository": "https://github.com/f-toolbox/fcp",
+                "programmingLanguage": "Rust",
+                "runtimePlatform": "Linux",
+                "license": "https://opensource.org/license/mit"
+              },
+              {
+                "@type": "SoftwareSourceCode",
+                "position": 3,
+                "name": "ffind",
+                "description": "find replacement: work-stealing directory traversal, direct getdents64 and statx calls, .gitignore support, fuzzy matching, content filters, and JSON streaming.",
+                "codeRepository": "https://github.com/f-toolbox/ffind",
+                "programmingLanguage": "Rust",
+                "runtimePlatform": "Linux",
+                "license": "https://opensource.org/license/mit"
+              },
+              {
+                "@type": "SoftwareSourceCode",
+                "position": 4,
+                "name": "frm",
+                "description": "rm replacement: parallel removal that never follows symlinks, refuses /, $HOME, cwd, and mount points by default, and supports age, size, type, and empty filters.",
+                "codeRepository": "https://github.com/f-toolbox/frm",
+                "programmingLanguage": "Rust",
+                "runtimePlatform": "Linux",
+                "license": "https://opensource.org/license/mit"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
       <div class="shell header-inner">
-        <a class="wordmark" href="/">f-toolbox</a>
-        <nav class="site-nav" aria-label="Primary">
+        <a class="wordmark" href="/">
+          <img class="wordmark-mark" src="favicon.svg" alt="" width="28" height="28" />
+          <span>f-toolbox</span>
+        </a>
+        <nav class="site-nav" id="site-nav" aria-label="Primary">
           <a href="#tools">Tools</a>
+          <a href="#script">Scripts</a>
           <a href="#install">Install</a>
           <a href="#benchmarks">Benchmarks</a>
-          <a href="https://github.com/f-toolbox" rel="noreferrer">GitHub</a>
+          <a class="nav-ext" href="https://github.com/f-toolbox" rel="noreferrer" title="Total GitHub stars across fmv, fcp, ffind, and frm">
+            GitHub
+            <svg class="icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
+            <span class="star-count" data-star-total hidden>
+              <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M8 1.6l1.95 4.07 4.45.62-3.23 3.1.77 4.42L8 11.68 4.06 13.8l.77-4.42L1.6 6.29l4.45-.62L8 1.6z" fill="currentColor"/></svg>
+              <span data-stars-value>0</span>
+            </span>
+          </a>
+          <a class="crate-stat" href="https://crates.io/crates/fmv-rs" rel="noreferrer" title="Total downloads across fmv-rs, fcp-rs, ffind-rs, and frm-rs on crates.io" data-download-total hidden>
+            <svg class="icon" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M8 2v8M5 7l3 3 3-3M3 13h10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
+            <span data-downloads-value>0</span>
+            <span class="sr-only">crates.io downloads</span>
+          </a>
         </nav>
+        <div class="header-actions">
+          <button class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false" title="Switch to dark theme">
+            <svg class="icon icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+            <svg class="icon icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
+          </button>
+          <button class="nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="site-nav">
+            <span></span>
+            <span></span>
+          </button>
+        </div>
       </div>
     </header>
 
     <main id="main">
-      <section class="hero shell" aria-labelledby="hero-title">
-        <div class="hero-copy">
-          <p class="eyebrow"><span class="tilde">~</span>/f-toolbox</p>
-          <h1 id="hero-title">Move. Copy.<br />Find. Remove.</h1>
-          <p class="lede">
-            Four Linux commands shaped like <code>mv</code>, <code>cp</code>,
-            <code>find</code>, and <code>rm</code>. Parallel workers, atomic
-            overwrites, JSON events, and safety checks that stay out of the way of
-            scripts.
-          </p>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="shell hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">
+              <span class="eyebrow-sq" aria-hidden="true"></span>
+              Linux filesystem tools
+              <span class="eyebrow-sep" aria-hidden="true">/</span>
+              x86_64
+            </p>
+            <h1 id="hero-title">
+              Move<span class="dot">.</span> Copy<span class="dot">.</span><br />
+              Find<span class="dot">.</span> Remove<span class="dot">.</span>
+            </h1>
+            <p class="lede">
+              Four Linux commands shaped like <code>mv</code>, <code>cp</code>,
+              <code>find</code>, and <code>rm</code>. Parallel workers, atomic
+              overwrites, JSON events, and safety checks that stay out of the way of
+              scripts.
+            </p>
 
-          <div class="command-bar">
-            <code><span class="prompt">$</span> cargo binstall fmv-rs</code>
-            <button class="copy-button" type="button" data-copy="cargo binstall fmv-rs" aria-label="Copy cargo binstall fmv-rs command">Copy</button>
-            <span class="sr-only" role="status" id="copy-status"></span>
+            <div class="command-bar">
+              <code><span class="prompt">$</span> cargo binstall fmv-rs</code>
+              <button
+                class="copy-button"
+                type="button"
+                data-copy="cargo binstall fmv-rs"
+                aria-label="Copy cargo binstall fmv-rs command"
+              >
+                <span class="copy-label">Copy</span>
+              </button>
+            </div>
+
+            <p class="hero-links" aria-label="Install links">
+              <span>Requires <a href="https://github.com/cargo-bins/cargo-binstall" rel="noreferrer">cargo-binstall</a></span>
+              <span aria-hidden="true">/</span>
+              <a href="https://crates.io/crates/fmv-rs" rel="noreferrer">crates.io</a>
+              <span aria-hidden="true">/</span>
+              <a href="https://aur.archlinux.org/packages/fmv-rs" rel="noreferrer">AUR</a>
+              <span aria-hidden="true">/</span>
+              <a href="https://github.com/f-toolbox/fmv/releases/latest" rel="noreferrer">Releases</a>
+            </p>
+
+            <ul class="proof-list" aria-label="Project properties">
+              <li>GNU differential suites</li>
+              <li>ext4 / tmpfs / btrfs</li>
+              <li>ASan + LSan in CI</li>
+              <li>MIT</li>
+            </ul>
           </div>
 
-          <p class="hero-links" aria-label="Install links">
-            <span>Requires <a href="https://github.com/cargo-bins/cargo-binstall" rel="noreferrer">cargo-binstall</a></span>
-            <span aria-hidden="true">·</span>
-            <a href="https://crates.io/crates/fmv-rs" rel="noreferrer">crates.io</a>
-            <span aria-hidden="true">·</span>
-            <a href="https://aur.archlinux.org/packages/fmv-rs" rel="noreferrer">AUR</a>
-            <span aria-hidden="true">·</span>
-            <a href="https://github.com/f-toolbox/fmv/releases/latest" rel="noreferrer">GitHub Releases</a>
-          </p>
-
-          <ul class="proof-list" aria-label="Project properties">
-            <li>GNU differential suites</li>
-            <li>ext4 / tmpfs / btrfs</li>
-            <li>ASan + LSan in CI</li>
-            <li>MIT</li>
-          </ul>
-        </div>
-
-        <div class="hero-visual">
-          <div class="terminal" aria-label="Real JSON event output from the four tools">
-            <div class="terminal-top">
-              <div class="tool-tabs" role="tablist" aria-label="Choose a tool">
-                <button
-                  class="tool-tab"
-                  type="button"
-                  role="tab"
-                  id="tab-fmv"
-                  aria-controls="panel-fmv"
-                  aria-selected="true"
-                >
-                  fmv
-                </button>
-                <button
-                  class="tool-tab"
-                  type="button"
-                  role="tab"
-                  id="tab-fcp"
-                  aria-controls="panel-fcp"
-                  aria-selected="false"
-                  tabindex="-1"
-                >
-                  fcp
-                </button>
-                <button
-                  class="tool-tab"
-                  type="button"
-                  role="tab"
-                  id="tab-ffind"
-                  aria-controls="panel-ffind"
-                  aria-selected="false"
-                  tabindex="-1"
-                >
-                  ffind
-                </button>
-                <button
-                  class="tool-tab"
-                  type="button"
-                  role="tab"
-                  id="tab-frm"
-                  aria-controls="panel-frm"
-                  aria-selected="false"
-                  tabindex="-1"
-                >
-                  frm
-                </button>
+          <div class="hero-visual">
+            <div class="terminal" aria-label="Real JSON event output from the four tools">
+              <div class="terminal-top">
+                <div class="tool-tabs" role="tablist" aria-label="Choose a tool">
+                  <button
+                    class="tool-tab"
+                    type="button"
+                    role="tab"
+                    id="tab-fmv"
+                    aria-controls="panel-fmv"
+                    aria-selected="true"
+                  >
+                    fmv
+                  </button>
+                  <button
+                    class="tool-tab"
+                    type="button"
+                    role="tab"
+                    id="tab-fcp"
+                    aria-controls="panel-fcp"
+                    aria-selected="false"
+                    tabindex="-1"
+                  >
+                    fcp
+                  </button>
+                  <button
+                    class="tool-tab"
+                    type="button"
+                    role="tab"
+                    id="tab-ffind"
+                    aria-controls="panel-ffind"
+                    aria-selected="false"
+                    tabindex="-1"
+                  >
+                    ffind
+                  </button>
+                  <button
+                    class="tool-tab"
+                    type="button"
+                    role="tab"
+                    id="tab-frm"
+                    aria-controls="panel-frm"
+                    aria-selected="false"
+                    tabindex="-1"
+                  >
+                    frm
+                  </button>
+                </div>
+                <span class="terminal-host">x86_64-linux</span>
               </div>
-              <span class="terminal-host">x86_64-linux</span>
+
+              <div class="terminal-panel" role="tabpanel" id="panel-fmv" tabindex="0" aria-labelledby="tab-fmv">
+                <div class="terminal-command-row">
+                  <p class="terminal-command"><span class="prompt">$</span> fmv --json -j8 archive/raw backup/</p>
+                  <button class="term-copy" type="button" data-copy="fmv --json -j8 archive/raw backup/" aria-label="Copy fmv command">
+                    <span class="copy-label">copy</span>
+                  </button>
+                </div>
+                <div class="terminal-output">
+                  <span class="line">{<span class="tk-key">"destination"</span>:<span class="tk-str">"backup/raw"</span>,<span class="tk-key">"event"</span>:<span class="tk-str">"moved"</span>,<span class="tk-key">"mode"</span>:<span class="tk-str">"rename"</span>,<span class="tk-key">"source"</span>:<span class="tk-str">"archive/raw"</span>}</span>
+                  <span class="line summary">{<span class="tk-key">"declined"</span>:<span class="tk-num">0</span>,<span class="tk-key">"dry_run"</span>:<span class="tk-bool">false</span>,<span class="tk-key">"event"</span>:<span class="tk-str">"summary"</span>,<span class="tk-key">"failed"</span>:<span class="tk-num">0</span>,<span class="tk-key">"moved"</span>:<span class="tk-num">1</span>,<span class="tk-key">"skipped"</span>:<span class="tk-num">0</span>}</span>
+                </div>
+              </div>
+
+              <div class="terminal-panel" role="tabpanel" id="panel-fcp" tabindex="0" aria-labelledby="tab-fcp" hidden>
+                <div class="terminal-command-row">
+                  <p class="terminal-command"><span class="prompt">$</span> fcp --json -r -j8 archive/raw/ backup/</p>
+                  <button class="term-copy" type="button" data-copy="fcp --json -r -j8 archive/raw/ backup/" aria-label="Copy fcp command">
+                    <span class="copy-label">copy</span>
+                  </button>
+                </div>
+                <div class="terminal-output">
+                  <span class="line">{<span class="tk-key">"destination"</span>:<span class="tk-str">"backup/raw"</span>,<span class="tk-key">"event"</span>:<span class="tk-str">"copied"</span>,<span class="tk-key">"source"</span>:<span class="tk-str">"archive/raw/"</span>}</span>
+                  <span class="line summary">{<span class="tk-key">"copied"</span>:<span class="tk-num">1</span>,<span class="tk-key">"declined"</span>:<span class="tk-num">0</span>,<span class="tk-key">"dry_run"</span>:<span class="tk-bool">false</span>,<span class="tk-key">"event"</span>:<span class="tk-str">"summary"</span>,<span class="tk-key">"failed"</span>:<span class="tk-num">0</span>,<span class="tk-key">"skipped"</span>:<span class="tk-num">0</span>}</span>
+                </div>
+              </div>
+
+              <div class="terminal-panel" role="tabpanel" id="panel-ffind" tabindex="0" aria-labelledby="tab-ffind" hidden>
+                <div class="terminal-command-row">
+                  <p class="terminal-command"><span class="prompt">$</span> ffind -p "src/main" . --json</p>
+                  <button class="term-copy" type="button" data-copy='ffind -p "src/main" . --json' aria-label="Copy ffind command">
+                    <span class="copy-label">copy</span>
+                  </button>
+                </div>
+                <div class="terminal-output">
+                  <span class="line">{<span class="tk-key">"path"</span>:<span class="tk-str">"./src/main.rs"</span>,<span class="tk-key">"type"</span>:<span class="tk-str">"file"</span>,<span class="tk-key">"size"</span>:<span class="tk-num">14242</span>,<span class="tk-key">"mtime"</span>:<span class="tk-num">1797714784</span>,<span class="tk-key">"mode"</span>:<span class="tk-num">33188</span>,<span class="tk-key">"is_exec"</span>:<span class="tk-bool">false</span>,<span class="tk-key">"uid"</span>:<span class="tk-num">1000</span>}</span>
+                </div>
+              </div>
+
+              <div class="terminal-panel" role="tabpanel" id="panel-frm" tabindex="0" aria-labelledby="tab-frm" hidden>
+                <div class="terminal-command-row">
+                  <p class="terminal-command"><span class="prompt">$</span> frm --json -r --dry-run --older-than 30d /var/tmp/cache</p>
+                  <button class="term-copy" type="button" data-copy="frm --json -r --dry-run --older-than 30d /var/tmp/cache" aria-label="Copy frm command">
+                    <span class="copy-label">copy</span>
+                  </button>
+                </div>
+                <div class="terminal-output">
+                  <span class="line">{<span class="tk-key">"event"</span>:<span class="tk-str">"would_remove"</span>,<span class="tk-key">"path"</span>:<span class="tk-str">"/var/tmp/cache"</span>}</span>
+                  <span class="line summary">{<span class="tk-key">"declined"</span>:<span class="tk-num">0</span>,<span class="tk-key">"dry_run"</span>:<span class="tk-bool">true</span>,<span class="tk-key">"event"</span>:<span class="tk-str">"summary"</span>,<span class="tk-key">"failed"</span>:<span class="tk-num">0</span>,<span class="tk-key">"removed"</span>:<span class="tk-num">1</span>,<span class="tk-key">"skipped"</span>:<span class="tk-num">0</span>}</span>
+                </div>
+              </div>
+
+              <div class="terminal-status" aria-hidden="true">
+                <span class="status-stream"><span class="status-dot"></span> ndjson &middot; stdout</span>
+                <span class="status-exit">exit 0</span>
+              </div>
             </div>
-
-            <div class="terminal-panel" role="tabpanel" id="panel-fmv" tabindex="0" aria-labelledby="tab-fmv">
-              <p class="terminal-command"><span class="prompt">$</span> fmv --json -j8 archive/raw backup/</p>
-              <div class="terminal-output">
-                <span class="line">{"destination":"backup/raw","event":"moved","mode":"rename","source":"archive/raw"}</span>
-                <span class="line summary">{"declined":0,"dry_run":false,"event":"summary","failed":0,"moved":1,"skipped":0}</span>
-              </div>
-            </div>
-
-            <div class="terminal-panel" role="tabpanel" id="panel-fcp" tabindex="0" aria-labelledby="tab-fcp" hidden>
-              <p class="terminal-command"><span class="prompt">$</span> fcp --json -r -j8 archive/raw/ backup/</p>
-              <div class="terminal-output">
-                <span class="line">{"destination":"backup/raw","event":"copied","source":"archive/raw/"}</span>
-                <span class="line summary">{"copied":1,"declined":0,"dry_run":false,"event":"summary","failed":0,"skipped":0}</span>
-              </div>
-            </div>
-
-            <div class="terminal-panel" role="tabpanel" id="panel-ffind" tabindex="0" aria-labelledby="tab-ffind" hidden>
-              <p class="terminal-command"><span class="prompt">$</span> ffind -p "src/main" . --json</p>
-              <div class="terminal-output">
-                <span class="line">{"path":"./src/main.rs","type":"file","size":14242,"mtime":1797714784,"mode":33188,"is_exec":false,"uid":1000}</span>
-              </div>
-            </div>
-
-            <div class="terminal-panel" role="tabpanel" id="panel-frm" tabindex="0" aria-labelledby="tab-frm" hidden>
-              <p class="terminal-command"><span class="prompt">$</span> frm --json -r --dry-run --older-than 30d /var/tmp/cache</p>
-              <div class="terminal-output">
-                <span class="line">{"event":"would_remove","path":"/var/tmp/cache"}</span>
-                <span class="line summary">{"declined":0,"dry_run":true,"event":"summary","failed":0,"removed":1,"skipped":0}</span>
-              </div>
+            <div class="terminal-caption" aria-hidden="true">
+              <span>Real JSON event output</span>
+              <span>ext4 / tmpfs / btrfs &middot; tested in CI</span>
             </div>
           </div>
-
-          <p class="paper-tag" aria-hidden="true">ext4 / tmpfs / btrfs <span>tested in CI</span></p>
         </div>
       </section>
 
       <section id="tools" class="section" aria-labelledby="tools-title">
         <div class="shell">
-          <div class="section-head">
-            <div>
-              <p class="eyebrow"><span class="tilde">~</span>/tools</p>
-              <h2 id="tools-title">Four commands, one contract</h2>
-            </div>
+          <div class="section-head reveal">
+            <p class="section-index"><span>01</span> / Tools</p>
+            <h2 id="tools-title">Four commands, <br />one contract<span class="dot">.</span></h2>
             <p class="section-intro">
               Each tool is a separate repository with its own man page, shell
               completions, tests, and release checksums. Shared behavior is written
@@ -190,106 +328,215 @@
             </p>
           </div>
 
-          <div class="tool-list">
-            <article class="tool-row">
-              <div class="tool-id">
-                <h3><a href="https://github.com/f-toolbox/fmv" rel="noreferrer">fmv</a></h3>
-                <p class="tool-role">mv replacement</p>
+          <div class="tool-grid">
+            <article class="tool-card reveal">
+              <div class="tool-card-top">
+                <span class="tool-num">01</span>
+                <div class="tool-links">
+                  <a href="https://crates.io/crates/fmv-rs" rel="noreferrer">crates.io</a>
+                  <a href="https://github.com/f-toolbox/fmv/blob/main/docs/fmv.1" rel="noreferrer">man</a>
+                  <a href="https://aur.archlinux.org/packages/fmv-rs" rel="noreferrer">AUR</a>
+                </div>
               </div>
-              <div class="tool-body">
-                <p>
-                  Cross-filesystem tree moves with a worker pool, atomic overwrites,
-                  backups, and hard-link, ACL, and xattr preservation.
-                </p>
-                <code class="tool-cmd"><span class="prompt">$</span> fmv --json -j8 archive/raw backup/</code>
-              </div>
-              <div class="tool-links">
-                <a href="https://crates.io/crates/fmv-rs" rel="noreferrer">crates.io</a>
-                <a href="https://github.com/f-toolbox/fmv/blob/main/docs/fmv.1" rel="noreferrer">man</a>
-                <a href="https://aur.archlinux.org/packages/fmv-rs" rel="noreferrer">AUR</a>
-              </div>
+              <h3><a href="https://github.com/f-toolbox/fmv" rel="noreferrer">fmv</a></h3>
+              <p class="tool-role">mv replacement</p>
+              <p class="tool-desc">
+                Cross-filesystem tree moves with a worker pool, atomic overwrites,
+                backups, and hard-link, ACL, and xattr preservation.
+              </p>
+              <button
+                class="snippet"
+                type="button"
+                data-copy="fmv --json -j8 archive/raw backup/"
+                aria-label="Copy fmv example command"
+              >
+                <code><span class="prompt">$</span> fmv --json -j8 archive/raw backup/</code>
+                <span class="copy-label">copy</span>
+              </button>
             </article>
 
-            <article class="tool-row">
-              <div class="tool-id">
-                <h3><a href="https://github.com/f-toolbox/fcp" rel="noreferrer">fcp</a></h3>
-                <p class="tool-role">cp replacement</p>
+            <article class="tool-card reveal">
+              <div class="tool-card-top">
+                <span class="tool-num">02</span>
+                <div class="tool-links">
+                  <a href="https://crates.io/crates/fcp-rs" rel="noreferrer">crates.io</a>
+                  <a href="https://github.com/f-toolbox/fcp/blob/main/docs/fcp.1" rel="noreferrer">man</a>
+                  <a href="https://aur.archlinux.org/packages/fcp-rs" rel="noreferrer">AUR</a>
+                </div>
               </div>
-              <div class="tool-body">
-                <p>
-                  Recursive parallel copies, chunked large files, FICLONE reflinks on
-                  btrfs and XFS, atomic overwrites, and metadata preservation.
-                </p>
-                <code class="tool-cmd"><span class="prompt">$</span> fcp --json -r -j8 archive/raw/ backup/</code>
-              </div>
-              <div class="tool-links">
-                <a href="https://crates.io/crates/fcp-rs" rel="noreferrer">crates.io</a>
-                <a href="https://github.com/f-toolbox/fcp/blob/main/docs/fcp.1" rel="noreferrer">man</a>
-                <a href="https://aur.archlinux.org/packages/fcp-rs" rel="noreferrer">AUR</a>
-              </div>
+              <h3><a href="https://github.com/f-toolbox/fcp" rel="noreferrer">fcp</a></h3>
+              <p class="tool-role">cp replacement</p>
+              <p class="tool-desc">
+                Recursive parallel copies, chunked large files, FICLONE reflinks on
+                btrfs and XFS, atomic overwrites, and metadata preservation.
+              </p>
+              <button
+                class="snippet"
+                type="button"
+                data-copy="fcp --json -r -j8 archive/raw/ backup/"
+                aria-label="Copy fcp example command"
+              >
+                <code><span class="prompt">$</span> fcp --json -r -j8 archive/raw/ backup/</code>
+                <span class="copy-label">copy</span>
+              </button>
             </article>
 
-            <article class="tool-row">
-              <div class="tool-id">
-                <h3><a href="https://github.com/f-toolbox/ffind" rel="noreferrer">ffind</a></h3>
-                <p class="tool-role">find replacement</p>
+            <article class="tool-card reveal">
+              <div class="tool-card-top">
+                <span class="tool-num">03</span>
+                <div class="tool-links">
+                  <a href="https://crates.io/crates/ffind-rs" rel="noreferrer">crates.io</a>
+                  <a href="https://github.com/f-toolbox/ffind/blob/main/docs/ffind.1" rel="noreferrer">man</a>
+                  <a href="https://aur.archlinux.org/packages/ffind-rs" rel="noreferrer">AUR</a>
+                </div>
               </div>
-              <div class="tool-body">
-                <p>
-                  Work-stealing directory traversal, direct getdents64 and statx
-                  calls, .gitignore support, fuzzy matching, content filters, and JSON
-                  streaming.
-                </p>
-                <code class="tool-cmd"><span class="prompt">$</span> ffind -p "src/main" . --json</code>
-              </div>
-              <div class="tool-links">
-                <a href="https://crates.io/crates/ffind-rs" rel="noreferrer">crates.io</a>
-                <a href="https://github.com/f-toolbox/ffind/blob/main/docs/ffind.1" rel="noreferrer">man</a>
-                <a href="https://aur.archlinux.org/packages/ffind-rs" rel="noreferrer">AUR</a>
-              </div>
+              <h3><a href="https://github.com/f-toolbox/ffind" rel="noreferrer">ffind</a></h3>
+              <p class="tool-role">find replacement</p>
+              <p class="tool-desc">
+                Work-stealing directory traversal, direct getdents64 and statx calls,
+                .gitignore support, fuzzy matching, content filters, and JSON
+                streaming.
+              </p>
+              <button
+                class="snippet"
+                type="button"
+                data-copy='ffind -p "src/main" . --json'
+                aria-label="Copy ffind example command"
+              >
+                <code><span class="prompt">$</span> ffind -p "src/main" . --json</code>
+                <span class="copy-label">copy</span>
+              </button>
             </article>
 
-            <article class="tool-row">
-              <div class="tool-id">
-                <h3><a href="https://github.com/f-toolbox/frm" rel="noreferrer">frm</a></h3>
-                <p class="tool-role">rm replacement</p>
+            <article class="tool-card reveal">
+              <div class="tool-card-top">
+                <span class="tool-num">04</span>
+                <div class="tool-links">
+                  <a href="https://crates.io/crates/frm-rs" rel="noreferrer">crates.io</a>
+                  <a href="https://github.com/f-toolbox/frm/blob/main/docs/frm.1" rel="noreferrer">man</a>
+                  <a href="https://aur.archlinux.org/packages/frm-rs" rel="noreferrer">AUR</a>
+                </div>
               </div>
-              <div class="tool-body">
-                <p>
-                  Parallel removal that never follows symlinks, refuses /, $HOME, cwd,
-                  and mount points by default, and supports age, size, type, and empty
-                  filters.
-                </p>
-                <code class="tool-cmd"><span class="prompt">$</span> frm --json -r --dry-run --older-than 30d /var/tmp/cache</code>
-              </div>
-              <div class="tool-links">
-                <a href="https://crates.io/crates/frm-rs" rel="noreferrer">crates.io</a>
-                <a href="https://github.com/f-toolbox/frm/blob/main/docs/frm.1" rel="noreferrer">man</a>
-                <a href="https://aur.archlinux.org/packages/frm-rs" rel="noreferrer">AUR</a>
-              </div>
+              <h3><a href="https://github.com/f-toolbox/frm" rel="noreferrer">frm</a></h3>
+              <p class="tool-role">rm replacement</p>
+              <p class="tool-desc">
+                Parallel removal that never follows symlinks, refuses /, $HOME, cwd,
+                and mount points by default, and supports age, size, type, and empty
+                filters.
+              </p>
+              <button
+                class="snippet"
+                type="button"
+                data-copy="frm --json -r --dry-run --older-than 30d /var/tmp/cache"
+                aria-label="Copy frm example command"
+              >
+                <code><span class="prompt">$</span> frm --json -r --dry-run --older-than 30d /var/tmp/cache</code>
+                <span class="copy-label">copy</span>
+              </button>
             </article>
           </div>
 
-          <div class="library-row">
-            <div>
-              <a href="https://github.com/f-toolbox/ftool-common" rel="noreferrer">ftool-common</a>
-              <span>shared size, age, and date filter parsing for ffind and frm</span>
+          <div class="architecture reveal">
+            <div class="arch-main">
+              <p class="arch-label">Shared foundation</p>
+              <div class="arch-row">
+                <div class="arch-cmds">
+                  <a href="https://github.com/f-toolbox/fmv" rel="noreferrer">fmv</a>
+                  <a href="https://github.com/f-toolbox/fcp" rel="noreferrer">fcp</a>
+                </div>
+                <span class="arch-arrow" aria-hidden="true"></span>
+                <div class="arch-lib">
+                  <a href="https://crates.io/crates/fmv-core" rel="noreferrer">fmv-core</a>
+                  <span>copy, metadata, xattr, backup, and worker-pool engine</span>
+                </div>
+              </div>
+              <div class="arch-row">
+                <div class="arch-cmds">
+                  <a href="https://github.com/f-toolbox/ffind" rel="noreferrer">ffind</a>
+                  <a href="https://github.com/f-toolbox/frm" rel="noreferrer">frm</a>
+                </div>
+                <span class="arch-arrow" aria-hidden="true"></span>
+                <div class="arch-lib">
+                  <a href="https://github.com/f-toolbox/ftool-common" rel="noreferrer">ftool-common</a>
+                  <span>shared size, age, and date filter parsing</span>
+                </div>
+              </div>
             </div>
-            <div>
-              <a href="https://crates.io/crates/fmv-core" rel="noreferrer">fmv-core</a>
-              <span>copy, metadata, xattr, backup, and worker-pool engine for fmv and fcp</span>
+            <div class="arch-contract">
+              <p class="arch-label">Written once</p>
+              <a class="arch-contract-link" href="https://github.com/f-toolbox/.github/blob/main/CONTRACT.md" rel="noreferrer">
+                CONTRACT.md
+                <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
+              </a>
+              <p>Shared behavior for all four commands, written down once.</p>
             </div>
+          </div>
+
+          <div class="contract-panel reveal">
+            <div class="contract-head">
+              <p class="arch-label">From the contract</p>
+              <a class="contract-link" href="https://github.com/f-toolbox/.github/blob/main/CONTRACT.md" rel="noreferrer">
+                Read CONTRACT.md
+                <svg class="icon" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
+              </a>
+            </div>
+            <div class="contract-grid">
+              <article class="contract-item">
+                <h3>Atomic overwrites</h3>
+                <p><code>fmv</code> and <code>fcp</code> replace existing destinations through a temporary file in the destination directory followed by an atomic rename; a failed overwrite leaves the previous file intact.</p>
+              </article>
+              <article class="contract-item">
+                <h3>Clean JSON streams</h3>
+                <p>With <code>--json</code>, every stdout line is one complete JSON object, human-readable output goes to stderr, and errors are emitted as <code>{"event":"error","message":"..."}</code>.</p>
+              </article>
+              <article class="contract-item">
+                <h3>Guarded removal</h3>
+                <p><code>frm</code> never follows symlinks, never crosses mount points unless explicitly allowed, and refuses <code>/</code>, <code>$HOME</code>, the current directory, their ancestors, and mount points unless <code>--no-preserve-root</code> is passed.</p>
+              </article>
+              <article class="contract-item">
+                <h3>Predictable exit codes</h3>
+                <p>Exit <code>0</code> when every operand succeeds or is intentionally skipped; exit <code>1</code> on failure or a safety refusal. <code>ffind</code> only follows symlinks with <code>-L</code> and detects ancestor cycles.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="script" class="section section-script" aria-labelledby="script-title">
+        <div class="shell script-grid reveal">
+          <div class="script-copy">
+            <p class="section-index"><span>02</span> / Scripts</p>
+            <h2 id="script-title">Built for pipelines<span class="dot">.</span></h2>
+            <p class="script-intro">
+              Every tool streams one JSON event per line and closes with a summary
+              object. Feed the stream straight into <code>jq</code> or a shell check.
+            </p>
+            <ul class="script-points">
+              <li><code>--json</code> one event object per line</li>
+              <li><code>summary</code> counts failed, skipped, and declined work</li>
+              <li><code>--dry-run</code> previews frm removals before deleting</li>
+            </ul>
+          </div>
+          <div class="code-window">
+            <div class="code-window-top">
+              <span>bash</span>
+              <button class="term-copy code-copy" type="button" data-copy="fmv --json -j8 archive/raw backup/ | jq -c 'select(.event == &quot;summary&quot;) | {moved, failed, skipped}'" aria-label="Copy pipeline example">
+                <span class="copy-label">copy</span>
+              </button>
+            </div>
+            <pre class="code-body"><code><span class="tk-prompt">$</span> fmv --json -j8 archive/raw backup/ \
+    | jq -c <span class="tk-arg">'select(.event == "summary") | {moved, failed, skipped}'</span>
+
+<span class="tk-out">{"moved":1,"failed":0,"skipped":0}</span></code></pre>
           </div>
         </div>
       </section>
 
       <section id="install" class="section" aria-labelledby="install-title">
         <div class="shell">
-          <div class="section-head">
-            <div>
-              <p class="eyebrow"><span class="tilde">~</span>/install</p>
-              <h2 id="install-title">Install</h2>
-            </div>
+          <div class="section-head reveal">
+            <p class="section-index"><span>03</span> / Install</p>
+            <h2 id="install-title">Install</h2>
             <p class="section-intro">
               Every crate is on crates.io and the Arch AUR, and carries
               cargo-binstall metadata for the prebuilt glibc and musl x86_64 Linux
@@ -297,8 +544,9 @@
             </p>
           </div>
 
-          <div class="install-table-wrap">
+          <div class="table-shell reveal">
             <table class="install-table">
+              <caption class="sr-only">Install commands for fmv, fcp, ffind, and frm from source, prebuilt binaries, and Arch Linux</caption>
               <thead>
                 <tr>
                   <th scope="col">Tool</th>
@@ -310,33 +558,81 @@
               <tbody>
                 <tr>
                   <th scope="row">fmv</th>
-                  <td data-label="From source"><code>cargo install fmv-rs</code></td>
-                  <td data-label="Prebuilt binary"><code>cargo binstall fmv-rs</code></td>
-                  <td data-label="Arch Linux"><code>paru -S fmv-rs</code></td>
+                  <td data-label="From source">
+                    <button class="table-copy" type="button" data-copy="cargo install fmv-rs" aria-label="Copy cargo install fmv-rs">
+                      <code>cargo install fmv-rs</code><span class="copy-label">copy</span>
+                    </button>
+                  </td>
+                  <td data-label="Prebuilt binary">
+                    <button class="table-copy" type="button" data-copy="cargo binstall fmv-rs" aria-label="Copy cargo binstall fmv-rs">
+                      <code>cargo binstall fmv-rs</code><span class="copy-label">copy</span>
+                    </button>
+                  </td>
+                  <td data-label="Arch Linux">
+                    <button class="table-copy" type="button" data-copy="paru -S fmv-rs" aria-label="Copy paru -S fmv-rs">
+                      <code>paru -S fmv-rs</code><span class="copy-label">copy</span>
+                    </button>
+                  </td>
                 </tr>
                 <tr>
                   <th scope="row">fcp</th>
-                  <td data-label="From source"><code>cargo install fcp-rs</code></td>
-                  <td data-label="Prebuilt binary"><code>cargo binstall fcp-rs</code></td>
-                  <td data-label="Arch Linux"><code>paru -S fcp-rs</code></td>
+                  <td data-label="From source">
+                    <button class="table-copy" type="button" data-copy="cargo install fcp-rs" aria-label="Copy cargo install fcp-rs">
+                      <code>cargo install fcp-rs</code><span class="copy-label">copy</span>
+                    </button>
+                  </td>
+                  <td data-label="Prebuilt binary">
+                    <button class="table-copy" type="button" data-copy="cargo binstall fcp-rs" aria-label="Copy cargo binstall fcp-rs">
+                      <code>cargo binstall fcp-rs</code><span class="copy-label">copy</span>
+                    </button>
+                  </td>
+                  <td data-label="Arch Linux">
+                    <button class="table-copy" type="button" data-copy="paru -S fcp-rs" aria-label="Copy paru -S fcp-rs">
+                      <code>paru -S fcp-rs</code><span class="copy-label">copy</span>
+                    </button>
+                  </td>
                 </tr>
                 <tr>
                   <th scope="row">ffind</th>
-                  <td data-label="From source"><code>cargo install ffind-rs</code></td>
-                  <td data-label="Prebuilt binary"><code>cargo binstall ffind-rs</code></td>
-                  <td data-label="Arch Linux"><code>paru -S ffind-rs</code></td>
+                  <td data-label="From source">
+                    <button class="table-copy" type="button" data-copy="cargo install ffind-rs" aria-label="Copy cargo install ffind-rs">
+                      <code>cargo install ffind-rs</code><span class="copy-label">copy</span>
+                    </button>
+                  </td>
+                  <td data-label="Prebuilt binary">
+                    <button class="table-copy" type="button" data-copy="cargo binstall ffind-rs" aria-label="Copy cargo binstall ffind-rs">
+                      <code>cargo binstall ffind-rs</code><span class="copy-label">copy</span>
+                    </button>
+                  </td>
+                  <td data-label="Arch Linux">
+                    <button class="table-copy" type="button" data-copy="paru -S ffind-rs" aria-label="Copy paru -S ffind-rs">
+                      <code>paru -S ffind-rs</code><span class="copy-label">copy</span>
+                    </button>
+                  </td>
                 </tr>
                 <tr>
                   <th scope="row">frm</th>
-                  <td data-label="From source"><code>cargo install frm-rs</code></td>
-                  <td data-label="Prebuilt binary"><code>cargo binstall frm-rs</code></td>
-                  <td data-label="Arch Linux"><code>paru -S frm-rs</code></td>
+                  <td data-label="From source">
+                    <button class="table-copy" type="button" data-copy="cargo install frm-rs" aria-label="Copy cargo install frm-rs">
+                      <code>cargo install frm-rs</code><span class="copy-label">copy</span>
+                    </button>
+                  </td>
+                  <td data-label="Prebuilt binary">
+                    <button class="table-copy" type="button" data-copy="cargo binstall frm-rs" aria-label="Copy cargo binstall frm-rs">
+                      <code>cargo binstall frm-rs</code><span class="copy-label">copy</span>
+                    </button>
+                  </td>
+                  <td data-label="Arch Linux">
+                    <button class="table-copy" type="button" data-copy="paru -S frm-rs" aria-label="Copy paru -S frm-rs">
+                      <code>paru -S frm-rs</code><span class="copy-label">copy</span>
+                    </button>
+                  </td>
                 </tr>
               </tbody>
             </table>
           </div>
 
-          <p class="install-note">
+          <p class="install-note reveal">
             Source builds need Rust 1.88 or newer. Prebuilt installs use
             cargo-binstall, which can be installed with
             <code>cargo install cargo-binstall</code>. Releases include per-file
@@ -344,23 +640,21 @@
             ffind also has a prebuilt AUR package, <code>ffind-rs-bin</code>.
           </p>
 
-          <div class="release-links">
+          <div class="release-links reveal">
             <span>Prebuilt releases</span>
-            <a href="https://github.com/f-toolbox/fmv/releases/latest" rel="noreferrer">fmv</a>
-            <a href="https://github.com/f-toolbox/fcp/releases/latest" rel="noreferrer">fcp</a>
-            <a href="https://github.com/f-toolbox/ffind/releases/latest" rel="noreferrer">ffind</a>
-            <a href="https://github.com/f-toolbox/frm/releases/latest" rel="noreferrer">frm</a>
+            <a href="https://github.com/f-toolbox/fmv/releases/latest" rel="noreferrer">fmv <svg class="icon" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg></a>
+            <a href="https://github.com/f-toolbox/fcp/releases/latest" rel="noreferrer">fcp <svg class="icon" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg></a>
+            <a href="https://github.com/f-toolbox/ffind/releases/latest" rel="noreferrer">ffind <svg class="icon" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg></a>
+            <a href="https://github.com/f-toolbox/frm/releases/latest" rel="noreferrer">frm <svg class="icon" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg></a>
           </div>
         </div>
       </section>
 
       <section id="benchmarks" class="section" aria-labelledby="benchmarks-title">
         <div class="shell">
-          <div class="section-head">
-            <div>
-              <p class="eyebrow"><span class="tilde">~</span>/benchmarks</p>
-              <h2 id="benchmarks-title">Measured, not claimed</h2>
-            </div>
+          <div class="section-head reveal">
+            <p class="section-index"><span>04</span> / Benchmarks</p>
+            <h2 id="benchmarks-title">Measured, <br />not claimed<span class="dot">.</span></h2>
             <p class="section-intro">
               Warm cache, 5 runs, 12-core Linux 7.3.6, source on tmpfs, destination on
               btrfs/NVMe. Absolute numbers depend on the filesystem and page cache.
@@ -368,8 +662,32 @@
             </p>
           </div>
 
-          <div class="bench-table-wrap">
+          <div class="bench-legend reveal">
+            <span><i class="legend-swatch legend-baseline"></i>GNU baseline</span>
+            <span><i class="legend-swatch legend-tool"></i>f-toolbox</span>
+          </div>
+
+          <div class="bench-highlights reveal" aria-label="Benchmark highlights">
+            <div class="bench-highlight">
+              <span class="bench-highlight-label">Fastest move case</span>
+              <strong>1.83&times;</strong>
+              <span>vs GNU mv</span>
+            </div>
+            <div class="bench-highlight">
+              <span class="bench-highlight-label">Fastest copy case</span>
+              <strong>1.51&times;</strong>
+              <span>vs GNU cp</span>
+            </div>
+            <div class="bench-highlight">
+              <span class="bench-highlight-label">Substring search</span>
+              <strong>16.4 ms</strong>
+              <span>vs 181.0 ms GNU find</span>
+            </div>
+          </div>
+
+          <div class="table-shell bench-shell reveal">
             <table class="bench-table">
+              <caption class="sr-only">Benchmark comparison of fmv, fcp, and frm against GNU coreutils; lower times are faster</caption>
               <thead>
                 <tr>
                   <th scope="col">Scenario</th>
@@ -383,78 +701,81 @@
                   <th colspan="4" scope="rowgroup"><strong>fmv</strong> <span>vs GNU mv 9.12</span></th>
                 </tr>
                 <tr>
-                  <td>cross-fs tree, 100 dirs × 20 files</td>
-                  <td class="metric"><span class="bar bar-baseline" style="--w: 96"></span><span class="value">48.3 ms</span></td>
-                  <td class="metric"><span class="bar bar-tool" style="--w: 53"></span><span class="value">26.4 ms</span></td>
-                  <td class="num">1.83×</td>
+                  <td>cross-fs tree, 100 dirs &times; 20 files</td>
+                  <td data-label="Baseline"><div class="metric"><span class="bar bar-baseline" aria-hidden="true" style="--w: 96"></span><span class="value">48.3 ms</span></div></td>
+                  <td data-label="Tool"><div class="metric"><span class="bar bar-tool" aria-hidden="true" style="--w: 53"></span><span class="value">26.4 ms</span></div></td>
+                  <td class="num" data-label="Speedup">1.83&times;</td>
                 </tr>
                 <tr>
-                  <td>cross-fs, 1000 × 4 KiB</td>
-                  <td class="metric"><span class="bar bar-baseline" style="--w: 96"></span><span class="value">29.0 ms</span></td>
-                  <td class="metric"><span class="bar bar-tool" style="--w: 64"></span><span class="value">19.5 ms</span></td>
-                  <td class="num">1.49×</td>
+                  <td>cross-fs, 1000 &times; 4 KiB</td>
+                  <td data-label="Baseline"><div class="metric"><span class="bar bar-baseline" aria-hidden="true" style="--w: 96"></span><span class="value">29.0 ms</span></div></td>
+                  <td data-label="Tool"><div class="metric"><span class="bar bar-tool" aria-hidden="true" style="--w: 64"></span><span class="value">19.5 ms</span></div></td>
+                  <td class="num" data-label="Speedup">1.49&times;</td>
                 </tr>
                 <tr>
                   <td>cross-fs, one 256 MiB file</td>
-                  <td class="metric"><span class="bar bar-baseline" style="--w: 96"></span><span class="value">91.1 ms</span></td>
-                  <td class="metric"><span class="bar bar-tool" style="--w: 87"></span><span class="value">83.0 ms</span></td>
-                  <td class="num">1.10×</td>
+                  <td data-label="Baseline"><div class="metric"><span class="bar bar-baseline" aria-hidden="true" style="--w: 96"></span><span class="value">91.1 ms</span></div></td>
+                  <td data-label="Tool"><div class="metric"><span class="bar bar-tool" aria-hidden="true" style="--w: 87"></span><span class="value">83.0 ms</span></div></td>
+                  <td class="num" data-label="Speedup">1.10&times;</td>
                 </tr>
                 <tr>
                   <td>same-fs rename, 5000 files</td>
-                  <td class="metric"><span class="bar bar-baseline" style="--w: 96"></span><span class="value">106.6 ms</span></td>
-                  <td class="metric"><span class="bar bar-tool" style="--w: 90"></span><span class="value">99.7 ms</span></td>
-                  <td class="num">1.07×</td>
+                  <td data-label="Baseline"><div class="metric"><span class="bar bar-baseline" aria-hidden="true" style="--w: 96"></span><span class="value">106.6 ms</span></div></td>
+                  <td data-label="Tool"><div class="metric"><span class="bar bar-tool" aria-hidden="true" style="--w: 90"></span><span class="value">99.7 ms</span></div></td>
+                  <td class="num" data-label="Speedup">1.07&times;</td>
                 </tr>
 
                 <tr class="group-row">
                   <th colspan="4" scope="rowgroup"><strong>fcp</strong> <span>vs GNU cp 9.12</span></th>
                 </tr>
                 <tr>
-                  <td>cross-fs tree, 100 dirs × 20 files, -a</td>
-                  <td class="metric"><span class="bar bar-baseline" style="--w: 96"></span><span class="value">39.0 ms</span></td>
-                  <td class="metric"><span class="bar bar-tool" style="--w: 63"></span><span class="value">25.9 ms</span></td>
-                  <td class="num">1.51×</td>
+                  <td>cross-fs tree, 100 dirs &times; 20 files, -a</td>
+                  <td data-label="Baseline"><div class="metric"><span class="bar bar-baseline" aria-hidden="true" style="--w: 96"></span><span class="value">39.0 ms</span></div></td>
+                  <td data-label="Tool"><div class="metric"><span class="bar bar-tool" aria-hidden="true" style="--w: 63"></span><span class="value">25.9 ms</span></div></td>
+                  <td class="num" data-label="Speedup">1.51&times;</td>
                 </tr>
                 <tr>
-                  <td>cross-fs, 1000 × 4 KiB</td>
-                  <td class="metric"><span class="bar bar-baseline" style="--w: 96"></span><span class="value">20.8 ms</span></td>
-                  <td class="metric"><span class="bar bar-tool" style="--w: 81"></span><span class="value">17.5 ms</span></td>
-                  <td class="num">1.19×</td>
+                  <td>cross-fs, 1000 &times; 4 KiB</td>
+                  <td data-label="Baseline"><div class="metric"><span class="bar bar-baseline" aria-hidden="true" style="--w: 96"></span><span class="value">20.8 ms</span></div></td>
+                  <td data-label="Tool"><div class="metric"><span class="bar bar-tool" aria-hidden="true" style="--w: 81"></span><span class="value">17.5 ms</span></div></td>
+                  <td class="num" data-label="Speedup">1.19&times;</td>
                 </tr>
                 <tr>
                   <td>cross-fs, one 256 MiB file</td>
-                  <td class="metric"><span class="bar bar-baseline" style="--w: 96"></span><span class="value">52.7 ms</span></td>
-                  <td class="metric"><span class="bar bar-tool" style="--w: 84"></span><span class="value">45.7 ms</span></td>
-                  <td class="num">1.15×</td>
+                  <td data-label="Baseline"><div class="metric"><span class="bar bar-baseline" aria-hidden="true" style="--w: 96"></span><span class="value">52.7 ms</span></div></td>
+                  <td data-label="Tool"><div class="metric"><span class="bar bar-tool" aria-hidden="true" style="--w: 84"></span><span class="value">45.7 ms</span></div></td>
+                  <td class="num" data-label="Speedup">1.15&times;</td>
                 </tr>
                 <tr>
-                  <td>same-fs tree, 100 dirs × 20 files, -a</td>
-                  <td class="metric"><span class="bar bar-baseline" style="--w: 96"></span><span class="value">14.0 ms</span></td>
-                  <td class="metric"><span class="bar bar-tool" style="--w: 74"></span><span class="value">10.8 ms</span></td>
-                  <td class="num">1.30×</td>
+                  <td>same-fs tree, 100 dirs &times; 20 files, -a</td>
+                  <td data-label="Baseline"><div class="metric"><span class="bar bar-baseline" aria-hidden="true" style="--w: 96"></span><span class="value">14.0 ms</span></div></td>
+                  <td data-label="Tool"><div class="metric"><span class="bar bar-tool" aria-hidden="true" style="--w: 74"></span><span class="value">10.8 ms</span></div></td>
+                  <td class="num" data-label="Speedup">1.30&times;</td>
                 </tr>
 
                 <tr class="group-row">
                   <th colspan="4" scope="rowgroup"><strong>frm</strong> <span>vs GNU rm 9.12</span></th>
                 </tr>
                 <tr>
-                  <td>recursive remove, 100 dirs × 25 files</td>
-                  <td class="metric"><span class="bar bar-baseline" style="--w: 96"></span><span class="value">9.0 ms</span></td>
-                  <td class="metric"><span class="bar bar-tool" style="--w: 90"></span><span class="value">8.5 ms</span></td>
-                  <td class="num">1.06×</td>
+                  <td>recursive remove, 100 dirs &times; 25 files</td>
+                  <td data-label="Baseline"><div class="metric"><span class="bar bar-baseline" aria-hidden="true" style="--w: 96"></span><span class="value">9.0 ms</span></div></td>
+                  <td data-label="Tool"><div class="metric"><span class="bar bar-tool" aria-hidden="true" style="--w: 90"></span><span class="value">8.5 ms</span></div></td>
+                  <td class="num" data-label="Speedup">1.06&times;</td>
                 </tr>
               </tbody>
             </table>
           </div>
 
-          <p class="bench-note">
+          <p class="bench-note reveal">
             frm's wall-time gain over rm is small. Its value is the safety model and
             selective cleanup filters, not raw speed.
           </p>
 
-          <div class="ffind-bench">
-            <h3>ffind searches on system trees</h3>
+          <div class="ffind-bench reveal">
+            <div class="ffind-title">
+              <p class="section-index"><span>05</span> / Search</p>
+              <h3>ffind searches on system trees</h3>
+            </div>
             <div class="ffind-head" aria-hidden="true">
               <span>Scenario</span>
               <span>ffind</span>
@@ -479,13 +800,20 @@
     </main>
 
     <footer class="site-footer">
-      <div class="shell footer-inner">
-        <span class="footer-mark">f-toolbox</span>
-        <span class="footer-meta">
-          MIT · <a href="https://github.com/f-toolbox/.github" rel="noreferrer">organization repo</a> ·
-          <a href="https://github.com/f-toolbox/.github/blob/main/CONTRACT.md" rel="noreferrer">contract</a>
-        </span>
+      <div class="shell">
+        <div class="footer-top">
+          <a class="footer-mark" href="/">f-toolbox<span class="dot">.</span></a>
+          <span class="footer-meta">
+            MIT / <a href="https://github.com/f-toolbox/.github" rel="noreferrer">organization repo</a> /
+            <a href="https://github.com/f-toolbox/.github/blob/main/CONTRACT.md" rel="noreferrer">contract</a>
+          </span>
+        </div>
+        <div class="footer-bottom">
+          <span>Parallel Linux replacements for mv, cp, find, rm</span>
+          <a href="#main">Back to top <svg class="icon" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M8 13V3M4 7l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg></a>
+        </div>
       </div>
     </footer>
+    <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
   </body>
 </html>
