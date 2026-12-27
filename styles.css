@@ -344,23 +344,6 @@ code {
   color: var(--accent);
 }
 
-.star-count {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  margin-left: 2px;
-  padding-left: 8px;
-  border-left: 1px solid var(--line);
-  color: var(--ink-2);
-  font-family: var(--mono);
-  font-size: 12px;
-  line-height: 1;
-}
-
-.star-count svg {
-  color: var(--accent);
-}
-
 .crate-stat {
   display: inline-flex;
   align-items: center;
@@ -1445,6 +1428,7 @@ code {
 
 .install-note code {
   padding: 1px 5px;
+  white-space: nowrap;
   border-radius: 4px;
   background: var(--surface-sunk);
   color: var(--ink-2);
@@ -2331,6 +2315,15 @@ code {
     margin-bottom: 2px;
   }
 
+  .ffind-row > [data-label]::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 2px;
+    color: var(--ink-3);
+    font-weight: 400;
+    font-size: 11.5px;
+  }
+
   .footer-top {
     align-items: flex-start;
   }
@@ -2382,6 +2375,31 @@ code {
   }
 }
 
+
+@media print {
+  .js .reveal,
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .terminal-panel[hidden] {
+    display: block !important;
+    border-top: 1px solid var(--terminal-line);
+  }
+
+  .site-header {
+    position: static;
+  }
+
+  .skip-link,
+  .theme-toggle,
+  .nav-toggle,
+  .toast {
+    display: none !important;
+  }
+}
 
 ::view-transition-old(root),
 ::view-transition-new(root) {

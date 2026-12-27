@@ -47,8 +47,8 @@
         if (meta) meta.setAttribute('content', theme === 'dark' ? '#15171b' : '#d4d5d2');
       })();
     </script>
-    <link rel="stylesheet" href="styles.css?v=84b67620b1" />
-    <script src="script.js?v=94bb8ba645" defer></script>
+    <link rel="stylesheet" href="styles.css?v=cbad234c25" />
+    <script src="script.js?v=975596426a" defer></script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -78,7 +78,7 @@
                 "@type": "SoftwareSourceCode",
                 "position": 2,
                 "name": "fcp",
-                "description": "cp replacement: recursive parallel copies, chunked large files, FICLONE reflinks on btrfs and XFS, atomic overwrites, and metadata preservation.",
+                "description": "cp replacement: recursive parallel copies, chunked large files, FICLONE reflinks on btrfs and XFS, GNU-style sparse file policy, atomic overwrites, and metadata preservation.",
                 "codeRepository": "https://github.com/f-toolbox/fcp",
                 "programmingLanguage": "Rust",
                 "runtimePlatform": "Linux",
@@ -123,18 +123,14 @@
           <a href="#script">Scripts</a>
           <a href="#install">Install</a>
           <a href="#benchmarks">Benchmarks</a>
-          <a class="nav-ext" href="https://github.com/f-toolbox" rel="noreferrer" title="Total GitHub stars across fmv, fcp, ffind, and frm">
+          <a class="nav-ext" href="https://github.com/f-toolbox" rel="noreferrer">
             GitHub
             <svg class="icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
-            <span class="star-count" data-star-total hidden>
-              <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M8 1.6l1.95 4.07 4.45.62-3.23 3.1.77 4.42L8 11.68 4.06 13.8l.77-4.42L1.6 6.29l4.45-.62L8 1.6z" fill="currentColor"/></svg>
-              <span data-stars-value>0</span>
-            </span>
           </a>
-          <a class="crate-stat" href="https://crates.io/crates/fmv-rs" rel="noreferrer" title="Total downloads across fmv-rs, fcp-rs, ffind-rs, and frm-rs on crates.io" data-download-total hidden>
+          <a class="crate-stat" href="https://crates.io/crates/fmv-rs" rel="noreferrer" title="crates.io downloads across fmv-rs, fcp-rs, ffind-rs, and frm-rs, counted 2026-12-27">
             <svg class="icon" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M8 2v8M5 7l3 3 3-3M3 13h10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
-            <span data-downloads-value>0</span>
-            <span class="sr-only">crates.io downloads</span>
+            <span>92 downloads</span>
+            <span class="sr-only">on crates.io across the four tools</span>
           </a>
         </nav>
         <div class="header-actions">
@@ -256,7 +252,7 @@
                 <div class="terminal-command-row">
                   <p class="terminal-command"><span class="prompt">$</span> fmv --json -j8 archive/raw backup/</p>
                   <button class="term-copy" type="button" data-copy="fmv --json -j8 archive/raw backup/" aria-label="Copy fmv command">
-                    <span class="copy-label">copy</span>
+                    <span class="copy-label">Copy</span>
                   </button>
                 </div>
                 <div class="terminal-output">
@@ -269,7 +265,7 @@
                 <div class="terminal-command-row">
                   <p class="terminal-command"><span class="prompt">$</span> fcp --json -r -j8 archive/raw/ backup/</p>
                   <button class="term-copy" type="button" data-copy="fcp --json -r -j8 archive/raw/ backup/" aria-label="Copy fcp command">
-                    <span class="copy-label">copy</span>
+                    <span class="copy-label">Copy</span>
                   </button>
                 </div>
                 <div class="terminal-output">
@@ -282,7 +278,7 @@
                 <div class="terminal-command-row">
                   <p class="terminal-command"><span class="prompt">$</span> ffind -p "src/main" . --json</p>
                   <button class="term-copy" type="button" data-copy='ffind -p "src/main" . --json' aria-label="Copy ffind command">
-                    <span class="copy-label">copy</span>
+                    <span class="copy-label">Copy</span>
                   </button>
                 </div>
                 <div class="terminal-output">
@@ -294,7 +290,7 @@
                 <div class="terminal-command-row">
                   <p class="terminal-command"><span class="prompt">$</span> frm --json -r --dry-run --older-than 30d /var/tmp/cache</p>
                   <button class="term-copy" type="button" data-copy="frm --json -r --dry-run --older-than 30d /var/tmp/cache" aria-label="Copy frm command">
-                    <span class="copy-label">copy</span>
+                    <span class="copy-label">Copy</span>
                   </button>
                 </div>
                 <div class="terminal-output">
@@ -351,7 +347,7 @@
                 aria-label="Copy fmv example command"
               >
                 <code><span class="prompt">$</span> fmv --json -j8 archive/raw backup/</code>
-                <span class="copy-label">copy</span>
+                <span class="copy-label">Copy</span>
               </button>
             </article>
 
@@ -368,7 +364,8 @@
               <p class="tool-role">cp replacement</p>
               <p class="tool-desc">
                 Recursive parallel copies, chunked large files, FICLONE reflinks on
-                btrfs and XFS, atomic overwrites, and metadata preservation.
+                btrfs and XFS, sparse file control, atomic overwrites, and metadata
+                preservation.
               </p>
               <button
                 class="snippet"
@@ -377,7 +374,7 @@
                 aria-label="Copy fcp example command"
               >
                 <code><span class="prompt">$</span> fcp --json -r -j8 archive/raw/ backup/</code>
-                <span class="copy-label">copy</span>
+                <span class="copy-label">Copy</span>
               </button>
             </article>
 
@@ -404,7 +401,7 @@
                 aria-label="Copy ffind example command"
               >
                 <code><span class="prompt">$</span> ffind -p "src/main" . --json</code>
-                <span class="copy-label">copy</span>
+                <span class="copy-label">Copy</span>
               </button>
             </article>
 
@@ -431,7 +428,7 @@
                 aria-label="Copy frm example command"
               >
                 <code><span class="prompt">$</span> frm --json -r --dry-run --older-than 30d /var/tmp/cache</code>
-                <span class="copy-label">copy</span>
+                <span class="copy-label">Copy</span>
               </button>
             </article>
           </div>
@@ -521,7 +518,7 @@
             <div class="code-window-top">
               <span>bash</span>
               <button class="term-copy code-copy" type="button" data-copy="fmv --json -j8 archive/raw backup/ | jq -c 'select(.event == &quot;summary&quot;) | {moved, failed, skipped}'" aria-label="Copy pipeline example">
-                <span class="copy-label">copy</span>
+                <span class="copy-label">Copy</span>
               </button>
             </div>
             <pre class="code-body"><code><span class="tk-prompt">$</span> fmv --json -j8 archive/raw backup/ \
@@ -560,17 +557,17 @@
                   <th scope="row">fmv</th>
                   <td data-label="From source">
                     <button class="table-copy" type="button" data-copy="cargo install fmv-rs" aria-label="Copy cargo install fmv-rs">
-                      <code>cargo install fmv-rs</code><span class="copy-label">copy</span>
+                      <code>cargo install fmv-rs</code><span class="copy-label">Copy</span>
                     </button>
                   </td>
                   <td data-label="Prebuilt binary">
                     <button class="table-copy" type="button" data-copy="cargo binstall fmv-rs" aria-label="Copy cargo binstall fmv-rs">
-                      <code>cargo binstall fmv-rs</code><span class="copy-label">copy</span>
+                      <code>cargo binstall fmv-rs</code><span class="copy-label">Copy</span>
                     </button>
                   </td>
                   <td data-label="Arch Linux">
                     <button class="table-copy" type="button" data-copy="paru -S fmv-rs" aria-label="Copy paru -S fmv-rs">
-                      <code>paru -S fmv-rs</code><span class="copy-label">copy</span>
+                      <code>paru -S fmv-rs</code><span class="copy-label">Copy</span>
                     </button>
                   </td>
                 </tr>
@@ -578,17 +575,17 @@
                   <th scope="row">fcp</th>
                   <td data-label="From source">
                     <button class="table-copy" type="button" data-copy="cargo install fcp-rs" aria-label="Copy cargo install fcp-rs">
-                      <code>cargo install fcp-rs</code><span class="copy-label">copy</span>
+                      <code>cargo install fcp-rs</code><span class="copy-label">Copy</span>
                     </button>
                   </td>
                   <td data-label="Prebuilt binary">
                     <button class="table-copy" type="button" data-copy="cargo binstall fcp-rs" aria-label="Copy cargo binstall fcp-rs">
-                      <code>cargo binstall fcp-rs</code><span class="copy-label">copy</span>
+                      <code>cargo binstall fcp-rs</code><span class="copy-label">Copy</span>
                     </button>
                   </td>
                   <td data-label="Arch Linux">
                     <button class="table-copy" type="button" data-copy="paru -S fcp-rs" aria-label="Copy paru -S fcp-rs">
-                      <code>paru -S fcp-rs</code><span class="copy-label">copy</span>
+                      <code>paru -S fcp-rs</code><span class="copy-label">Copy</span>
                     </button>
                   </td>
                 </tr>
@@ -596,17 +593,17 @@
                   <th scope="row">ffind</th>
                   <td data-label="From source">
                     <button class="table-copy" type="button" data-copy="cargo install ffind-rs" aria-label="Copy cargo install ffind-rs">
-                      <code>cargo install ffind-rs</code><span class="copy-label">copy</span>
+                      <code>cargo install ffind-rs</code><span class="copy-label">Copy</span>
                     </button>
                   </td>
                   <td data-label="Prebuilt binary">
                     <button class="table-copy" type="button" data-copy="cargo binstall ffind-rs" aria-label="Copy cargo binstall ffind-rs">
-                      <code>cargo binstall ffind-rs</code><span class="copy-label">copy</span>
+                      <code>cargo binstall ffind-rs</code><span class="copy-label">Copy</span>
                     </button>
                   </td>
                   <td data-label="Arch Linux">
                     <button class="table-copy" type="button" data-copy="paru -S ffind-rs" aria-label="Copy paru -S ffind-rs">
-                      <code>paru -S ffind-rs</code><span class="copy-label">copy</span>
+                      <code>paru -S ffind-rs</code><span class="copy-label">Copy</span>
                     </button>
                   </td>
                 </tr>
@@ -614,17 +611,17 @@
                   <th scope="row">frm</th>
                   <td data-label="From source">
                     <button class="table-copy" type="button" data-copy="cargo install frm-rs" aria-label="Copy cargo install frm-rs">
-                      <code>cargo install frm-rs</code><span class="copy-label">copy</span>
+                      <code>cargo install frm-rs</code><span class="copy-label">Copy</span>
                     </button>
                   </td>
                   <td data-label="Prebuilt binary">
                     <button class="table-copy" type="button" data-copy="cargo binstall frm-rs" aria-label="Copy cargo binstall frm-rs">
-                      <code>cargo binstall frm-rs</code><span class="copy-label">copy</span>
+                      <code>cargo binstall frm-rs</code><span class="copy-label">Copy</span>
                     </button>
                   </td>
                   <td data-label="Arch Linux">
                     <button class="table-copy" type="button" data-copy="paru -S frm-rs" aria-label="Copy paru -S frm-rs">
-                      <code>paru -S frm-rs</code><span class="copy-label">copy</span>
+                      <code>paru -S frm-rs</code><span class="copy-label">Copy</span>
                     </button>
                   </td>
                 </tr>
@@ -784,15 +781,15 @@
             </div>
             <div class="ffind-row">
               <span class="ffind-scenario">substring search, /usr/share (~300,000 files)</span>
-              <span class="ffind-best">16.4 ms</span>
-              <span>51.3 ms</span>
-              <span>181.0 ms</span>
+              <span class="ffind-best" data-label="ffind">16.4 ms</span>
+              <span data-label="fd">51.3 ms</span>
+              <span data-label="find">181.0 ms</span>
             </div>
             <div class="ffind-row">
               <span class="ffind-scenario">extension search, /usr/include (-e h)</span>
-              <span class="ffind-best">11.1 ms</span>
-              <span>13.9 ms</span>
-              <span>28.0 ms</span>
+              <span class="ffind-best" data-label="ffind">11.1 ms</span>
+              <span data-label="fd">13.9 ms</span>
+              <span data-label="find">28.0 ms</span>
             </div>
           </div>
         </div>
@@ -805,7 +802,8 @@
           <a class="footer-mark" href="/">f-toolbox<span class="dot">.</span></a>
           <span class="footer-meta">
             MIT / <a href="https://github.com/f-toolbox/.github" rel="noreferrer">organization repo</a> /
-            <a href="https://github.com/f-toolbox/.github/blob/main/CONTRACT.md" rel="noreferrer">contract</a>
+            <a href="https://github.com/f-toolbox/.github/blob/main/CONTRACT.md" rel="noreferrer">contract</a> /
+            fonts <a href="fonts/OFL-Archivo.txt">Archivo</a> and <a href="fonts/OFL-JetBrainsMono.txt">JetBrains Mono</a> under OFL 1.1
           </span>
         </div>
         <div class="footer-bottom">

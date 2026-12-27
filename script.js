@@ -71,7 +71,7 @@ document.querySelectorAll('[data-copy]').forEach((button) => {
   let timer;
   button.addEventListener('click', async () => {
     const copied = await writeClipboard(button.dataset.copy);
-    label.textContent = copied ? 'copied' : 'failed';
+    label.textContent = copied ? 'Copied' : 'Failed';
     button.classList.toggle('is-copied', copied);
     showToast(copied ? 'Copied to clipboard' : 'Copy failed', !copied);
     window.clearTimeout(timer);
@@ -195,129 +195,6 @@ if (navToggle && siteNav) {
     if (window.innerWidth > 760) closeNav();
   });
 }
-
-const statCacheTtl = 3600000;
-
-function formatCount(value) {
-  return value >= 10000
-    ? new Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 1 }).format(value)
-    : new Intl.NumberFormat('en-US').format(value);
-}
-
-function readStatCache(key) {
-  try {
-    const cached = JSON.parse(localStorage.getItem(key) || 'null');
-    if (cached && typeof cached.total === 'number' && Date.now() - cached.ts < statCacheTtl) {
-      return cached.total;
-    }
-  } catch {
-  }
-  return null;
-}
-
-function writeStatCache(key, total) {
-  try {
-    localStorage.setItem(key, JSON.stringify({ total, ts: Date.now() }));
-  } catch {
-  }
-}
-
-const starCacheKey = 'f-toolbox-total-stars';
-const starValueNodes = document.querySelectorAll('[data-stars-value]');
-const starTotalNodes = document.querySelectorAll('[data-star-total]');
-const githubLink = document.querySelector('.nav-ext');
-
-function renderTotalStars(total) {
-  const formatted = formatCount(total);
-  starValueNodes.forEach((node) => {
-    node.textContent = formatted;
-  });
-  starTotalNodes.forEach((node) => {
-    node.hidden = false;
-  });
-  if (githubLink) {
-    githubLink.setAttribute('aria-label', `f-toolbox on GitHub, ${total} total stars`);
-    githubLink.setAttribute('title', `Total GitHub stars across fmv, fcp, ffind, and frm: ${total}`);
-  }
-}
-
-async function loadTotalStars() {
-  const cached = readStatCache(starCacheKey);
-  if (cached !== null) {
-    renderTotalStars(cached);
-    return;
-  }
-  const repos = ['fmv', 'fcp', 'ffind', 'frm'];
-  try {
-    const responses = await Promise.all(
-      repos.map((repo) =>
-        fetch(`https://api.github.com/repos/f-toolbox/${repo}`, {
-          headers: { Accept: 'application/vnd.github+json' },
-        }).then((response) => {
-          if (!response.ok) throw new Error('GitHub API error');
-          return response.json();
-        })
-      )
-    );
-    const total = responses.reduce((sum, repo) => sum + (Number(repo.stargazers_count) || 0), 0);
-    writeStatCache(starCacheKey, total);
-    renderTotalStars(total);
-  } catch {
-  }
-}
-
-const downloadCacheKey = 'f-toolbox-total-downloads';
-const downloadValueNodes = document.querySelectorAll('[data-downloads-value]');
-const downloadTotalNodes = document.querySelectorAll('[data-download-total]');
-const crateLink = document.querySelector('.crate-stat');
-
-function renderTotalDownloads(total) {
-  const formatted = formatCount(total);
-  downloadValueNodes.forEach((node) => {
-    node.textContent = formatted;
-  });
-  downloadTotalNodes.forEach((node) => {
-    node.hidden = false;
-  });
-  if (crateLink) {
-    crateLink.setAttribute('aria-label', `fmv-rs on crates.io, ${total} total downloads across the four tools`);
-    crateLink.setAttribute(
-      'title',
-      `Total downloads across fmv-rs, fcp-rs, ffind-rs, and frm-rs on crates.io: ${total}`
-    );
-  }
-}
-
-async function loadTotalDownloads() {
-  const cached = readStatCache(downloadCacheKey);
-  if (cached !== null) {
-    renderTotalDownloads(cached);
-    return;
-  }
-  const crates = ['fmv-rs', 'fcp-rs', 'ffind-rs', 'frm-rs'];
-  try {
-    const responses = await Promise.all(
-      crates.map((crate) =>
-        fetch(`https://crates.io/api/v1/crates/${crate}`, {
-          headers: { Accept: 'application/json' },
-        }).then((response) => {
-          if (!response.ok) throw new Error('crates.io API error');
-          return response.json();
-        })
-      )
-    );
-    const total = responses.reduce(
-      (sum, entry) => sum + (Number(entry.crate?.downloads) || 0),
-      0
-    );
-    writeStatCache(downloadCacheKey, total);
-    renderTotalDownloads(total);
-  } catch {
-  }
-}
-
-loadTotalStars();
-loadTotalDownloads();
 
 const navLinks = new Map(
   Array.from(document.querySelectorAll('.site-nav a[href^="#"]')).map((link) => [
